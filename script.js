@@ -6,21 +6,26 @@ const gecmisAlani = document.querySelector("#gecmis-alani");
 const gecmisKutusu = document.querySelector("#gecmis");
 const konumButonu = document.querySelector("#konum-butonu");
 const birimSecici = document.querySelector("#birim");
+const dilSecici = document.querySelector("#dil");
+const temaButonu = document.querySelector("#tema-butonu");
 let sonArama = null;
+let dil = localStorage.getItem("dil") || "tr";
 
 const havaKodlari = {
-  0: ["Açık", "☀️"],
-  1: ["Az bulutlu", "🌤️"],
-  2: ["Parçalı bulutlu", "⛅"],
-  3: ["Bulutlu", "☁️"],
-  45: ["Sisli", "🌫️"],
-  48: ["Kırağı sisli", "🌫️"],
-  51: ["Hafif çiseleme", "🌦️"],
-  61: ["Yağmurlu", "🌧️"],
-  71: ["Hafif kar", "🌨️"],
-  80: ["Sağanak yağış", "🌧️"],
-  95: ["Gök gürültülü fırtına", "⛈️"]
+  0: ["Açık", "Clear", "☀️"], 1: ["Az bulutlu", "Mainly clear", "🌤️"],
+  2: ["Parçalı bulutlu", "Partly cloudy", "⛅"], 3: ["Bulutlu", "Overcast", "☁️"],
+  45: ["Sisli", "Foggy", "🌫️"], 48: ["Kırağı sisli", "Rime fog", "🌫️"],
+  51: ["Hafif çiseleme", "Light drizzle", "🌦️"], 61: ["Yağmurlu", "Rainy", "🌧️"],
+  71: ["Hafif kar", "Light snow", "🌨️"], 80: ["Sağanak yağış", "Rain showers", "🌧️"],
+  95: ["Gök gürültülü fırtına", "Thunderstorm", "⛈️"]
 };
+
+const metinler = {
+  tr: { pageTitle: "Hava Durumu", title: "Hava Durumu", subtitle: "Bir şehir yaz ve güncel hava durumunu öğren.", cityLabel: "Şehir adı", placeholder: "Örnek: İstanbul", search: "Ara", useLocation: "📍 Konumumu kullan", unit: "Sıcaklık birimi:", language: "Dil:", humidity: "Nem", wind: "Rüzgâr", forecast: "5 günlük tahmin", recentSearches: "Son aramalar", loading: "Yükleniyor...", cityNotFound: "Şehir bulunamadı. Yazımı kontrol edip tekrar dene.", genericError: "Bir sorun oluştu. Tekrar dene.", currentLocation: "Mevcut konum", gettingLocation: "Konumun alınıyor...", noGeolocation: "Tarayıcın konum özelliğini desteklemiyor.", weatherError: "Hava durumu alınamadı. Tekrar dene.", locationDenied: "Konum izni verilmedi. Bir şehir adıyla arama yapabilirsin.", themeLabel: "Karanlık temayı aç", themeLabelDark: "Aydınlık temayı aç", windUnit: "km/sa", locale: "tr-TR" },
+  en: { pageTitle: "Weather", title: "Weather", subtitle: "Enter a city to see the current weather.", cityLabel: "City name", placeholder: "Example: London", search: "Search", useLocation: "📍 Use my location", unit: "Temperature unit:", language: "Language:", humidity: "Humidity", wind: "Wind", forecast: "5-day forecast", recentSearches: "Recent searches", loading: "Loading...", cityNotFound: "City not found. Check the spelling and try again.", genericError: "Something went wrong. Please try again.", currentLocation: "Current location", gettingLocation: "Getting your location...", noGeolocation: "Your browser does not support location services.", weatherError: "Weather data could not be retrieved. Please try again.", locationDenied: "Location permission was not granted. You can search by city name.", themeLabel: "Enable dark theme", themeLabelDark: "Enable light theme", windUnit: "km/h", locale: "en-US" }
+};
+
+function t(anahtar) { return metinler[dil][anahtar]; }
 
 form.addEventListener("submit", async (olay) => {
   olay.preventDefault();
@@ -30,7 +35,7 @@ form.addEventListener("submit", async (olay) => {
 async function havaDurumunuGetir(sehir) {
   if (!sehir) return;
 
-  mesaj.textContent = "Yükleniyor...";
+  mesaj.textContent = t("loading");
   sonuc.classList.add("gizli");
 
   try {
@@ -42,7 +47,7 @@ async function havaDurumunuGetir(sehir) {
     const konum = konumVerisi.results?.[0];
 
     if (!konum) {
-      throw new Error("Şehir bulunamadı. Yazımı kontrol edip tekrar dene.");
+      throw new Error(t("cityNotFound"));
     }
 
     // Bulduğumuz konumla güncel hava verisini istiyoruz.
@@ -55,7 +60,7 @@ async function havaDurumunuGetir(sehir) {
     gecmiseEkle(konum.name);
     mesaj.textContent = "";
   } catch (hata) {
-    mesaj.textContent = hata.message || "Bir sorun oluştu. Tekrar dene.";
+    mesaj.textContent = hata.message || t("genericError");
   }
 }
 
@@ -63,14 +68,16 @@ function ekranaYaz() {
   if (!sonArama) return;
 
   const { konum, hava, gunluk } = sonArama;
-  const [aciklama, emoji] = havaKodlari[hava.weather_code] || ["Bilinmiyor", "🌡️"];
+  const havaBilgisi = havaKodlari[hava.weather_code] || ["Bilinmiyor", "Unknown", "🌡️"];
+  const aciklama = dil === "tr" ? havaBilgisi[0] : havaBilgisi[1];
+  const emoji = havaBilgisi[2];
 
   document.querySelector("#sehir-adi").textContent = konum.country ? `${konum.name}, ${konum.country}` : konum.name;
   document.querySelector("#sicaklik").textContent = sicaklikYaz(hava.temperature_2m);
   document.querySelector("#ikon").textContent = emoji;
   document.querySelector("#durum").textContent = aciklama;
   document.querySelector("#nem").textContent = `%${hava.relative_humidity_2m}`;
-  document.querySelector("#ruzgar").textContent = `${hava.wind_speed_10m} km/sa`;
+  document.querySelector("#ruzgar").textContent = `${hava.wind_speed_10m} ${t("windUnit")}`;
 
   tahminiYaz(gunluk);
   arkaPlaniDegistir(hava.weather_code);
@@ -88,8 +95,9 @@ function tahminiYaz(gunluk) {
   tahminKutusu.innerHTML = "";
 
   gunluk.time.forEach((tarih, index) => {
-    const gun = new Date(`${tarih}T12:00:00`).toLocaleDateString("tr-TR", { weekday: "short" });
-    const [, emoji] = havaKodlari[gunluk.weather_code[index]] || ["", "🌡️"];
+    const gun = new Date(`${tarih}T12:00:00`).toLocaleDateString(t("locale"), { weekday: "short" });
+    const havaBilgisi = havaKodlari[gunluk.weather_code[index]] || ["", "", "🌡️"];
+    const emoji = havaBilgisi[2];
     tahminKutusu.innerHTML += `
       <article class="gun">
         <p>${gun}</p>
@@ -101,11 +109,11 @@ function tahminiYaz(gunluk) {
 
 konumButonu.addEventListener("click", () => {
   if (!navigator.geolocation) {
-    mesaj.textContent = "Tarayıcın konum özelliğini desteklemiyor.";
+    mesaj.textContent = t("noGeolocation");
     return;
   }
 
-  mesaj.textContent = "Konumun alınıyor...";
+  mesaj.textContent = t("gettingLocation");
   navigator.geolocation.getCurrentPosition(konumuKullan, konumHatasi, { enableHighAccuracy: true });
 });
 
@@ -117,22 +125,42 @@ async function konumuKullan(pozisyon) {
       `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`
     );
     const havaVerisi = await havaYaniti.json();
-    sonArama = { konum: { name: "Mevcut konum" }, hava: havaVerisi.current, gunluk: havaVerisi.daily };
+    sonArama = { konum: { name: t("currentLocation") }, hava: havaVerisi.current, gunluk: havaVerisi.daily };
     ekranaYaz();
     mesaj.textContent = "";
   } catch {
-    mesaj.textContent = "Hava durumu alınamadı. Tekrar dene.";
+    mesaj.textContent = t("weatherError");
   }
 }
 
 function konumHatasi() {
-  mesaj.textContent = "Konum izni verilmedi. Bir şehir adıyla arama yapabilirsin.";
+  mesaj.textContent = t("locationDenied");
 }
 
 birimSecici.addEventListener("change", ekranaYaz);
 
+function diliUygula() {
+  document.documentElement.lang = dil;
+  document.title = t("pageTitle");
+  document.querySelectorAll("[data-i18n]").forEach((eleman) => { eleman.textContent = t(eleman.dataset.i18n); });
+  sehirInput.placeholder = t("placeholder");
+  dilSecici.value = dil;
+  if (sonArama?.konum.name === metinler[dil === "tr" ? "en" : "tr"].currentLocation) sonArama.konum.name = t("currentLocation");
+  ekranaYaz();
+}
+
+dilSecici.addEventListener("change", () => { dil = dilSecici.value; localStorage.setItem("dil", dil); diliUygula(); });
+
+function temayiUygula() {
+  const karanlik = document.body.classList.contains("karanlik");
+  temaButonu.textContent = karanlik ? "☀️" : "🌙";
+  temaButonu.setAttribute("aria-label", karanlik ? t("themeLabelDark") : t("themeLabel"));
+}
+
+temaButonu.addEventListener("click", () => { document.body.classList.toggle("karanlik"); localStorage.setItem("tema", document.body.classList.contains("karanlik") ? "karanlik" : "aydinlik"); temayiUygula(); });
+
 function arkaPlaniDegistir(kod) {
-  document.body.className = "";
+  document.body.classList.remove("yagmurlu", "karli", "bulutlu");
   if ([51, 61, 80, 95].includes(kod)) document.body.classList.add("yagmurlu");
   else if ([71].includes(kod)) document.body.classList.add("karli");
   else if ([2, 3, 45, 48].includes(kod)) document.body.classList.add("bulutlu");
@@ -161,4 +189,7 @@ function gecmisiGoster() {
   });
 }
 
+if (localStorage.getItem("tema") === "karanlik") document.body.classList.add("karanlik");
+diliUygula();
+temayiUygula();
 gecmisiGoster();
