@@ -3,25 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hava Durumu</title>
+  <title data-i18n="pageTitle">Hava Durumu</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="kart">
-    <h1>Hava Durumu</h1>
-    <p class="aciklama">Bir şehir yaz ve güncel hava durumunu öğren.</p>
+    <div class="ust-cubuk">
+      <h1 data-i18n="title">Hava Durumu</h1>
+      <button id="tema-butonu" class="ikon-butonu" type="button" aria-label="Karanlık temayı aç">🌙</button>
+    </div>
+    <p class="aciklama" data-i18n="subtitle">Bir şehir yaz ve güncel hava durumunu öğren.</p>
 
     <form id="arama-formu">
-      <label class="gizli" for="sehir">Şehir adı</label>
+      <label class="gizli" for="sehir" data-i18n="cityLabel">Şehir adı</label>
       <input id="sehir" type="text" placeholder="Örnek: İstanbul" autocomplete="off" required />
-      <button type="submit">Ara</button>
+      <button type="submit" data-i18n="search">Ara</button>
     </form>
     <div class="kontroller">
-      <button id="konum-butonu" type="button">📍 Konumumu kullan</button>
-      <label for="birim">Sıcaklık birimi:</label>
+      <button id="konum-butonu" type="button" data-i18n="useLocation">📍 Konumumu kullan</button>
+      <label for="birim" data-i18n="unit">Sıcaklık birimi:</label>
       <select id="birim">
         <option value="C">°C</option>
         <option value="F">°F</option>
+      </select>
+      <label for="dil" data-i18n="language">Dil:</label>
+      <select id="dil" aria-label="Dil seçimi">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
       </select>
     </div>
 
@@ -35,18 +43,18 @@
       </div>
       <p id="durum"></p>
       <div class="detaylar">
-        <p>💧 Nem: <span id="nem"></span></p>
-        <p>💨 Rüzgâr: <span id="ruzgar"></span></p>
+        <p>💧 <span data-i18n="humidity">Nem</span>: <span id="nem"></span></p>
+        <p>💨 <span data-i18n="wind">Rüzgâr</span>: <span id="ruzgar"></span></p>
       </div>
 
       <div class="tahmin-alani">
-        <h3>5 günlük tahmin</h3>
+        <h3 data-i18n="forecast">5 günlük tahmin</h3>
         <div id="tahmin" class="tahmin"></div>
       </div>
     </section>
 
     <section id="gecmis-alani" class="gecmis-alani gizli">
-      <h3>Son aramalar</h3>
+      <h3 data-i18n="recentSearches">Son aramalar</h3>
       <div id="gecmis" class="gecmis"></div>
     </section>
   </main>
