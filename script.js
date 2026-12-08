@@ -69,7 +69,7 @@ function ekranaYaz() {
 
   const { konum, hava, gunluk } = sonArama;
   const havaBilgisi = havaKodlari[hava.weather_code] || ["Bilinmiyor", "Unknown", "🌡️"];
-  const aciklama = dil === "dil" ? havaBilgisi[0] : havaBilgisi[1];
+  const aciklama = dil === "tr" ? havaBilgisi[0] : havaBilgisi[1];
   const emoji = havaBilgisi[2];
 
   document.querySelector("#sehir-adi").textContent = konum.country ? `${konum.name}, ${konum.country}` : konum.name;
