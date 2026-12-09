@@ -92,20 +92,23 @@ async function havaDurumunuGetir(sehir) {
       throw new Error(t("cityNotFound"));
     }
 
-    const havaVerisi = await veriGetir(
-      `https://api.open-meteo.com/v1/forecast?latitude=${konum.latitude}&longitude=${konum.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7
-    );
+     const havaVerisi = await veriGetir(
+  `https://api.open-meteo.com/v1/forecast?latitude=${konum.latitude}&longitude=${konum.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`
+);
 
     if (!havaVerisi.current || !havaVerisi.daily) {
       throw new Error(t("weatherError"));
     }
 
     sonArama = {
-      konum: { name: t("currentLocation") },
-      hava: havaVerisi.current,
-      gunluk: havaVerisi.daily,
-      saatlik: havaVerisi.hourly
-    };
+  konum: {
+    name: konum.name,
+    country: konum.country
+  },
+  hava: havaVerisi.current,
+  gunluk: havaVerisi.daily,
+  saatlik: havaVerisi.hourly
+};
 
     ekranaYaz();
     gecmiseEkle(konum.name);
@@ -171,15 +174,35 @@ konumButonu.addEventListener("click", () => {
 });
 
 async function konumuKullan(pozisyon) {
+
   const { latitude, longitude } = pozisyon.coords;
 
   try {
-    const havaYaniti = await fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`
+
+    const havaVerisi = await veriGetir(
+
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`
+
     );
-    const havaVerisi = await havaYaniti.json();
-    sonArama = { konum: { name: t("currentLocation") }, hava: havaVerisi.current, gunluk: havaVerisi.daily };
-    ekranaYaz();
+
+    sonArama = {
+
+      konum: { name: t("currentLocation") },
+
+      hava: havaVerisi.current,
+
+      gunluk: havaVerisi.daily,
+
+      saatlik: havaVerisi.hourly
+        ekranaYaz();
+
+    mesaj.textContent = "";
+
+  } catch (hata) {
+
+    mesaj.textContent = hata.message || t("weatherError");
+  }
+}
     function saatlikTahminiYaz(saatlik, simdikiSaat) {
   const kutu = document.querySelector("#saatlik");
   kutu.innerHTML = "";
@@ -192,9 +215,38 @@ async function konumuKullan(pozisyon) {
 
   if (baslangic === -1) baslangic = 0;
 
-  for (let i = baslangic; i < Math.min(baslangic + 24, saatlik.time.length); i++) {
-    const tarih = saatlik.time[i];
-    const saat = tarih.slice(11, 16);
+  for (
+    let i = baslangic;
+    i < Math.min(baslangic + 24, saatlik.time.length);
+    i++
+  ) {
+    const saat = saatlik.time[i].slice(11, 16);
+    const sicaklik = sicaklikYaz(saatlik.temperature_2m[i]);
+    const kod = saatlik.weather_code[i];
+
+    const bilgi = havaKodlari[kod] || [
+      "Bilinmiyor",
+      "Unknown",
+      "🌡️"
+    ];
+
+    const aciklama = dil === "tr" ? bilgi[0] : bilgi[1];
+    const yagis = saatlik.precipitation_probability[i];
+
+    const kart = document.createElement("article");
+    kart.className = "saat-karti";
+
+    kart.innerHTML = `
+      <p class="saat">${saat}</p>
+      <p class="saat-emoji">${bilgi[2]}</p>
+      <p class="saat-sicaklik">${sicaklik}</p>
+      <p class="saat-durum">${aciklama}</p>
+      <p class="saat-yagis">💧 %${yagis ?? 0}</p>
+    `;
+
+    kutu.appendChild(kart);
+  }
+}
 
     const sicaklik = sicaklikYaz(
       saatlik.temperature_2m[i]
