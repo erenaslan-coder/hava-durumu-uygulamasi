@@ -26,7 +26,20 @@ const metinler = {
 };
 
 function t(anahtar) { return metinler[dil][anahtar]; }
+function t(anahtar) {
+  return metinler[dil][anahtar];
+}
 
+// API verilerini almak için yardımcı fonksiyon
+async function veriGetir(url) {
+  const yanit = await fetch(url);
+
+  if (!yanit.ok) {
+    throw new Error(t("genericError"));
+  }
+
+  return await yanit.json();
+}
 form.addEventListener("submit", async (olay) => {
   olay.preventDefault();
   havaDurumunuGetir(sehirInput.value.trim());
@@ -39,26 +52,34 @@ async function havaDurumunuGetir(sehir) {
   sonuc.classList.add("gizli");
 
   try {
-    // Önce şehir adını enlem ve boylam bilgisine çeviriyoruz.
-    const konumYaniti = await veriGetir(
+    const konumVerisi = await veriGetir(
       `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(sehir)}&count=1&language=${dil}&format=json`
     );
-    const konumVerisi = konumYaniti.json();
+
     const konum = konumVerisi.results?.[0];
 
     if (!konum) {
       throw new Error(t("cityNotFound"));
     }
 
-    // Bulduğumuz konumla güncel hava verisini istiyoruz.
-    const havaYaniti = await veriGetir(
+    const havaVerisi = await veriGetir(
       `https://api.open-meteo.com/v1/forecast?latitude=${konum.latitude}&longitude=${konum.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`
     );
-    const havaVerisi = await havaYaniti.json();
-    sonArama = { konum, hava: havaVerisi.current, gunluk: havaVerisi.daily };
+
+    if (!havaVerisi.current || !havaVerisi.daily) {
+      throw new Error(t("weatherError"));
+    }
+
+    sonArama = {
+      konum,
+      hava: havaVerisi.current,
+      gunluk: havaVerisi.daily
+    };
+
     ekranaYaz();
     gecmiseEkle(konum.name);
     mesaj.textContent = "";
+
   } catch (hata) {
     mesaj.textContent = hata.message || t("genericError");
   }
