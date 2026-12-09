@@ -119,7 +119,7 @@ async function havaDurumunuGetir(sehir) {
 function ekranaYaz() {
   if (!sonArama) return;
 
-  const { konum, hava, gunluk } = sonArama;
+  const { konum, hava, gunluk, saatlik} = sonArama;
   const havaBilgisi = havaKodlari[hava.weather_code] || ["Bilinmiyor", "Unknown", "🌡️"];
   const aciklama = dil === "tr" ? havaBilgisi[0] : havaBilgisi[1];
   const emoji = havaBilgisi[2];
@@ -132,6 +132,7 @@ function ekranaYaz() {
   document.querySelector("#ruzgar").textContent = `${hava.wind_speed_10m} ${t("windUnit")}`;
 
   tahminiYaz(gunluk);
+  saatlikTahminiYaz(saatlik, hava.time);
   arkaPlaniDegistir(hava.weather_code);
 
   sonuc.classList.remove("gizli");
@@ -179,6 +180,71 @@ async function konumuKullan(pozisyon) {
     const havaVerisi = await havaYaniti.json();
     sonArama = { konum: { name: t("currentLocation") }, hava: havaVerisi.current, gunluk: havaVerisi.daily };
     ekranaYaz();
+    function saatlikTahminiYaz(saatlik, simdikiSaat) {
+  const kutu = document.querySelector("#saatlik");
+  kutu.innerHTML = "";
+
+  if (!saatlik || !saatlik.time) return;
+
+  let baslangic = saatlik.time.findIndex(
+    saat => saat >= simdikiSaat
+  );
+
+  if (baslangic === -1) baslangic = 0;
+
+  for (let i = baslangic; i < Math.min(baslangic + 24, saatlik.time.length); i++) {
+    const tarih = saatlik.time[i];
+    const saat = tarih.slice(11, 16);
+
+    const sicaklik = sicaklikYaz(
+      saatlik.temperature_2m[i]
+    );
+
+    const kod = saatlik.weather_code[i];
+
+    const bilgi = havaKodlari[kod] || [
+      "Bilinmiyor",
+      "Unknown",
+      "🌡️"
+    ];
+
+    const aciklama = dil === "tr" ? bilgi[0] : bilgi[1];
+    const yagis = saatlik.precipitation_probability[i];
+
+    const kart = document.createElement("article");
+    kart.className = "saat-karti";
+
+    const saatMetni = document.createElement("p");
+    saatMetni.className = "saat";
+    saatMetni.textContent = saat;
+
+    const emoji = document.createElement("p");
+    emoji.className = "saat-emoji";
+    emoji.textContent = bilgi[2];
+
+    const derece = document.createElement("p");
+    derece.className = "saat-sicaklik";
+    derece.textContent = sicaklik;
+
+    const durum = document.createElement("p");
+    durum.className = "saat-durum";
+    durum.textContent = aciklama;
+
+    const yagisMetni = document.createElement("p");
+    yagisMetni.className = "saat-yagis";
+    yagisMetni.textContent = `💧 %${yagis ?? 0}`;
+
+    kart.append(
+      saatMetni,
+      emoji,
+      derece,
+      durum,
+      yagisMetni
+    );
+
+    kutu.appendChild(kart);
+  }
+}
     mesaj.textContent = "";
   } catch {
     mesaj.textContent = t("weatherError");
