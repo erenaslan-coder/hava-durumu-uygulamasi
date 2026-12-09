@@ -105,3 +105,50 @@ body.karanlik .tahmin-alani, body.karanlik .gecmis-alani { border-color: #486581
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+.saatlik-bolum {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.saatlik-bolum h3 {
+  margin-bottom: 14px;
+}
+
+.saatlik-tahmin {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 3px 15px;
+  scroll-snap-type: x mandatory;
+}
+
+.saat-karti {
+  flex: 0 0 105px;
+  padding: 14px 8px;
+  text-align: center;
+  border-radius: 14px;
+  background: rgba(120, 170, 220, 0.15);
+  scroll-snap-align: start;
+}
+
+.saat-karti p {
+  margin: 7px 0;
+}
+
+.saat-emoji {
+  font-size: 27px;
+}
+
+.saat-sicaklik {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.saat-durum,
+.saat-yagis {
+  font-size: 12px;
+}
+
+body.karanlik .saat-karti {
+  background: rgba(255, 255, 255, 0.09);
+}
