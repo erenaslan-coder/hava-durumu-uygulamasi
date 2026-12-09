@@ -124,6 +124,7 @@ body.karanlik .tahmin-alani, body.karanlik .gecmis-alani { border-color: #486581
 
 .saat-karti {
   flex: 0 0 105px;
+  min-width: 105px;
   padding: 14px 8px;
   text-align: center;
   border-radius: 14px;
