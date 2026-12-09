@@ -25,12 +25,10 @@ const metinler = {
   en: { pageTitle: "Weather", title: "Weather", subtitle: "Enter a city to see the current weather.", cityLabel: "City name", placeholder: "Example: London", search: "Search", useLocation: "📍 Use my location", unit: "Temperature unit:", language: "Language:", humidity: "Humidity", wind: "Wind", forecast: "7-day forecast", recentSearches: "Recent searches", loading: "Loading...", cityNotFound: "City not found. Check the spelling and try again.", genericError: "Something went wrong. Please try again.", currentLocation: "Current location", gettingLocation: "Getting your location...", noGeolocation: "Your browser does not support location services.", weatherError: "Weather data could not be retrieved. Please try again.", locationDenied: "Location permission was not granted. You can search by city name.", themeLabel: "Enable dark theme", themeLabelDark: "Enable light theme", windUnit: "km/h", locale: "en-US" }
 };
 
-function t(anahtar) { return metinler[dil][anahtar]; }
 function t(anahtar) {
   return metinler[dil][anahtar];
 }
 
-// API verilerini almak için yardımcı fonksiyon
 async function veriGetir(url) {
   const yanit = await fetch(url);
 
@@ -40,6 +38,7 @@ async function veriGetir(url) {
 
   return await yanit.json();
 }
+
 form.addEventListener("submit", async (olay) => {
   olay.preventDefault();
   havaDurumunuGetir(sehirInput.value.trim());
