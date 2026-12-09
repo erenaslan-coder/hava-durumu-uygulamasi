@@ -40,10 +40,10 @@ async function havaDurumunuGetir(sehir) {
 
   try {
     // Önce şehir adını enlem ve boylam bilgisine çeviriyoruz.
-    const konumYaniti = await fetch(
-      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(sehir)}&count=1&language=tr&format=json`
+    const konumYaniti = await veriGetir(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(sehir)}&count=1&language=${dil}&format=json`
     );
-    const konumVerisi = await konumYaniti.json();
+    const konumVerisi = konumYaniti.json();
     const konum = konumVerisi.results?.[0];
 
     if (!konum) {
@@ -51,8 +51,8 @@ async function havaDurumunuGetir(sehir) {
     }
 
     // Bulduğumuz konumla güncel hava verisini istiyoruz.
-    const havaYaniti = await fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${konum.latitude}&longitude=${konum.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`
+    const havaYaniti = await veriGetir(
+      `https://api.open-meteo.com/v1/forecast?latitude=${konum.latitude}&longitude=${konum.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`
     );
     const havaVerisi = await havaYaniti.json();
     sonArama = { konum, hava: havaVerisi.current, gunluk: havaVerisi.daily };
