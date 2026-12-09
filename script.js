@@ -93,7 +93,7 @@ async function havaDurumunuGetir(sehir) {
     }
 
     const havaVerisi = await veriGetir(
-      `https://api.open-meteo.com/v1/forecast?latitude=${konum.latitude}&longitude=${konum.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`
+      `https://api.open-meteo.com/v1/forecast?latitude=${konum.latitude}&longitude=${konum.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7
     );
 
     if (!havaVerisi.current || !havaVerisi.daily) {
@@ -101,9 +101,10 @@ async function havaDurumunuGetir(sehir) {
     }
 
     sonArama = {
-      konum,
+      konum: { name: t("currentLocation") },
       hava: havaVerisi.current,
-      gunluk: havaVerisi.daily
+      gunluk: havaVerisi.daily,
+      saatlik: havaVerisi.hourly
     };
 
     ekranaYaz();
