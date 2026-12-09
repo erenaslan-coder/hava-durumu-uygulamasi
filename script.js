@@ -163,6 +163,7 @@ function tahminiYaz(gunluk) {
   });
 }
 
+
 konumButonu.addEventListener("click", () => {
   if (!navigator.geolocation) {
     mesaj.textContent = t("noGeolocation");
@@ -170,40 +171,38 @@ konumButonu.addEventListener("click", () => {
   }
 
   mesaj.textContent = t("gettingLocation");
-  navigator.geolocation.getCurrentPosition(konumuKullan, konumHatasi, { enableHighAccuracy: true });
+
+  navigator.geolocation.getCurrentPosition(
+    konumuKullan,
+    konumHatasi,
+    { enableHighAccuracy: true }
+  );
 });
 
 async function konumuKullan(pozisyon) {
-
   const { latitude, longitude } = pozisyon.coords;
 
   try {
-
     const havaVerisi = await veriGetir(
-
       `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`
-
     );
 
     sonArama = {
-
       konum: { name: t("currentLocation") },
-
       hava: havaVerisi.current,
-
       gunluk: havaVerisi.daily,
-
       saatlik: havaVerisi.hourly
-        ekranaYaz();
+    };
 
+    ekranaYaz();
     mesaj.textContent = "";
 
   } catch (hata) {
-
     mesaj.textContent = hata.message || t("weatherError");
   }
 }
-    function saatlikTahminiYaz(saatlik, simdikiSaat) {
+
+function saatlikTahminiYaz(saatlik, simdikiSaat) {
   const kutu = document.querySelector("#saatlik");
   kutu.innerHTML = "";
 
@@ -248,59 +247,8 @@ async function konumuKullan(pozisyon) {
   }
 }
 
-    const sicaklik = sicaklikYaz(
-      saatlik.temperature_2m[i]
-    );
-
-    const kod = saatlik.weather_code[i];
-
-    const bilgi = havaKodlari[kod] || [
-      "Bilinmiyor",
-      "Unknown",
-      "🌡️"
-    ];
-
-    const aciklama = dil === "tr" ? bilgi[0] : bilgi[1];
-    const yagis = saatlik.precipitation_probability[i];
-
-    const kart = document.createElement("article");
-    kart.className = "saat-karti";
-
-    const saatMetni = document.createElement("p");
-    saatMetni.className = "saat";
-    saatMetni.textContent = saat;
-
-    const emoji = document.createElement("p");
-    emoji.className = "saat-emoji";
-    emoji.textContent = bilgi[2];
-
-    const derece = document.createElement("p");
-    derece.className = "saat-sicaklik";
-    derece.textContent = sicaklik;
-
-    const durum = document.createElement("p");
-    durum.className = "saat-durum";
-    durum.textContent = aciklama;
-
-    const yagisMetni = document.createElement("p");
-    yagisMetni.className = "saat-yagis";
-    yagisMetni.textContent = `💧 %${yagis ?? 0}`;
-
-    kart.append(
-      saatMetni,
-      emoji,
-      derece,
-      durum,
-      yagisMetni
-    );
-
-    kutu.appendChild(kart);
-  }
-}
-    mesaj.textContent = "";
-  } catch {
-    mesaj.textContent = t("weatherError");
-  }
+function konumHatasi() {
+  mesaj.textContent = t("locationDenied");
 }
 
 function konumHatasi() {
