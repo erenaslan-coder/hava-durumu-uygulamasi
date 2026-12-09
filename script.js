@@ -1,3 +1,4 @@
+let aramaController = null;
 const form = document.querySelector("#arama-formu");
 const sehirInput = document.querySelector("#sehir");
 const mesaj = document.querySelector("#mesaj");
@@ -12,12 +13,42 @@ let sonArama = null;
 let dil = localStorage.getItem("dil") || "tr";
 
 const havaKodlari = {
-  0: ["Açık", "Clear", "☀️"], 1: ["Az bulutlu", "Mainly clear", "🌤️"],
-  2: ["Parçalı bulutlu", "Partly cloudy", "⛅"], 3: ["Bulutlu", "Overcast", "☁️"],
-  45: ["Sisli", "Foggy", "🌫️"], 48: ["Kırağı sisli", "Rime fog", "🌫️"],
-  51: ["Hafif çiseleme", "Light drizzle", "🌦️"], 61: ["Yağmurlu", "Rainy", "🌧️"],
-  71: ["Hafif kar", "Light snow", "🌨️"], 80: ["Sağanak yağış", "Rain showers", "🌧️"],
-  95: ["Gök gürültülü fırtına", "Thunderstorm", "⛈️"]
+  0: ["Açık", "Clear sky", "☀️"],
+  1: ["Çoğunlukla açık", "Mainly clear", "🌤️"],
+  2: ["Parçalı bulutlu", "Partly cloudy", "⛅"],
+  3: ["Kapalı", "Overcast", "☁️"],
+
+  45: ["Sisli", "Fog", "🌫️"],
+  48: ["Kırağılı sis", "Rime fog", "🌫️"],
+
+  51: ["Hafif çiseleme", "Light drizzle", "🌦️"],
+  53: ["Orta şiddetli çiseleme", "Moderate drizzle", "🌦️"],
+  55: ["Yoğun çiseleme", "Dense drizzle", "🌧️"],
+  56: ["Hafif donan çiseleme", "Light freezing drizzle", "🌧️❄️"],
+  57: ["Yoğun donan çiseleme", "Dense freezing drizzle", "🌧️❄️"],
+
+  61: ["Hafif yağmur", "Slight rain", "🌧️"],
+  63: ["Orta şiddetli yağmur", "Moderate rain", "🌧️"],
+  65: ["Kuvvetli yağmur", "Heavy rain", "🌧️"],
+  66: ["Hafif donan yağmur", "Light freezing rain", "🌧️❄️"],
+  67: ["Kuvvetli donan yağmur", "Heavy freezing rain", "🌧️❄️"],
+
+  71: ["Hafif kar yağışı", "Slight snowfall", "🌨️"],
+  73: ["Orta şiddetli kar", "Moderate snowfall", "🌨️"],
+  75: ["Yoğun kar yağışı", "Heavy snowfall", "❄️"],
+  77: ["Kar taneleri", "Snow grains", "❄️"],
+
+  80: ["Hafif sağanak", "Slight rain showers", "🌦️"],
+  81: ["Orta şiddetli sağanak", "Moderate rain showers", "🌧️"],
+  82: ["Kuvvetli sağanak", "Violent rain showers", "⛈️"],
+
+  85: ["Hafif kar sağanağı", "Slight snow showers", "🌨️"],
+  86: ["Yoğun kar sağanağı", "Heavy snow showers", "❄️"],
+
+  95: ["Gök gürültülü fırtına", "Thunderstorm", "⛈️"],
+  96: ["Hafif dolulu fırtına", "Thunderstorm with slight hail", "⛈️"],
+  97: ["Kuvvetli gök gürültülü fırtına", "Heavy thunderstorm", "⛈️"],
+  99: ["Yoğun dolulu fırtına", "Thunderstorm with heavy hail", "⛈️"]
 };
 
 const metinler = {
@@ -180,10 +211,21 @@ function temayiUygula() {
 temaButonu.addEventListener("click", () => { document.body.classList.toggle("karanlik"); localStorage.setItem("tema", document.body.classList.contains("karanlik") ? "karanlik" : "aydinlik"); temayiUygula(); });
 
 function arkaPlaniDegistir(kod) {
-  document.body.classList.remove("yagmurlu", "karli", "bulutlu");
-  if ([51, 61, 80, 95].includes(kod)) document.body.classList.add("yagmurlu");
-  else if ([71].includes(kod)) document.body.classList.add("karli");
-  else if ([2, 3, 45, 48].includes(kod)) document.body.classList.add("bulutlu");
+  document.body.classList.remove(
+    "yagmurlu",
+    "karli",
+    "bulutlu"
+  );
+
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99].includes(kod)) {
+    document.body.classList.add("yagmurlu");
+  } 
+  else if ([71, 73, 75, 77, 85, 86].includes(kod)) {
+    document.body.classList.add("karli");
+  } 
+  else if ([2, 3, 45, 48].includes(kod)) {
+    document.body.classList.add("bulutlu");
+  }
 }
 
 function gecmiseEkle(sehir) {
