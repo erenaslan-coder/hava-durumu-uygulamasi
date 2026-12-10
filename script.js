@@ -141,6 +141,42 @@ function ekranaYaz() {
   arkaPlaniDegistir(hava.weather_code);
   if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99].includes(hava.weather_code)) {
   yagmurEfektiOlustur();
+    function karEfektiOlustur() {
+  const alan = document.querySelector("#hava-efekti");
+  if (!alan) return;
+
+  alan.innerHTML = "";
+
+  for (let i = 0; i < 45; i++) {
+    const kar = document.createElement("span");
+
+    kar.className = "kar-tanesi";
+    kar.textContent = "❄";
+    kar.style.left = Math.random() * 100 + "%";
+    kar.style.animationDuration = (3 + Math.random() * 5) + "s";
+    kar.style.animationDelay = Math.random() * 5 + "s";
+    kar.style.fontSize = (10 + Math.random() * 12) + "px";
+
+    alan.appendChild(kar);
+  }
+}
+
+function bulutEfektiOlustur() {
+  const alan = document.querySelector("#hava-efekti");
+  if (!alan) return;
+
+  alan.innerHTML = "";
+
+  for (let i = 0; i < 3; i++) {
+    const bulut = document.createElement("span");
+
+    bulut.className = "bulut";
+    bulut.style.top = (12 + i * 18) + "%";
+    bulut.style.animationDelay = (i * 5) + "s";
+
+    alan.appendChild(bulut);
+  }
+}
 } else {
   document.querySelector("#hava-efekti").innerHTML = "";
 }
