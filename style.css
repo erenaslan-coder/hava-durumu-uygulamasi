@@ -174,3 +174,30 @@ body.karanlik .tahmin-alani, body.karanlik .gecmis-alani { border-color: #486581
 body.karanlik .saat-karti {
   background: rgba(255, 255, 255, 0.09);
 }
+.kart,
+.sonuc,
+.tahmin-alani,
+.saatlik-bolum {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.saatlik-bolum {
+  overflow: hidden;
+}
+
+.saatlik-tahmin {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.saat-karti {
+  flex: 0 0 135px;
+  min-width: 0;
+}
