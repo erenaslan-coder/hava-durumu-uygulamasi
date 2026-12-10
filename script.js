@@ -154,7 +154,7 @@ function ekranaYaz() {
     bulutEfektiOlustur();
   } else if (alan) {
     alan.innerHTML = "";
-
+  }
   sonuc.classList.remove("gizli");
 }
 
