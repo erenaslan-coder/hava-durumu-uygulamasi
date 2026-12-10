@@ -493,3 +493,4 @@ function karEfektiOlustur() {
     alan.appendChild(kar);
   }
 }
+karEfektiOlustur();
