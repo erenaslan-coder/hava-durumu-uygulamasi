@@ -56,7 +56,15 @@
     <h3 data-i18n="hourlyForecast">Saatlik Tahmin</h3>
     <div id="saatlik" class="saatlik-tahmin"></div>
   </section>
-</div>
+<section class="grafik-bolum">
+  <h3 data-i18n="temperatureChart">
+    Saatlik Sıcaklık Grafiği
+  </h3>
+
+  <div class="grafik-kapsayici">
+    <canvas id="sicaklik-grafigi"></canvas>
+  </div>
+</section>
    
 
     <section id="gecmis-alani" class="gecmis-alani gizli">
@@ -64,7 +72,7 @@
       <div id="gecmis" class="gecmis"></div>
     </section>
   </main>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
