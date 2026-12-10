@@ -494,4 +494,3 @@ console.log("Efekt alanı:", alan);
     alan.appendChild(kar);
   }
 }
-karEfektiOlustur();
