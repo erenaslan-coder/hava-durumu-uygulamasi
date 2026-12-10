@@ -421,3 +421,22 @@ function sicaklikGrafiginiCiz(saatlik, simdikiSaat) {
     }
   });
 }
+
+function yagmurEfektiOlustur() {
+  const alan = document.querySelector("#hava-efekti");
+
+  if (!alan) return;
+
+  alan.innerHTML = "";
+
+  for (let i = 0; i < 35; i++) {
+    const damla = document.createElement("span");
+
+    damla.className = "yagmur-damlası";
+    damla.style.left = Math.random() * 100 + "%";
+    damla.style.animationDelay = Math.random() * 2 + "s";
+    damla.style.animationDuration = (0.6 + Math.random()) + "s";
+
+    alan.appendChild(damla);
+  }
+}
