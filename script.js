@@ -168,7 +168,20 @@ console.log("Hava kodu:", kod);
   }
 }
 
-console.log(typeof bulutEfektiOlustur);
+window.bulutEfektiOlustur = function () {
+  const alan = document.querySelector("#hava-efekti");
+  if (!alan) return;
+
+  alan.innerHTML = "";
+
+  for (let i = 0; i < 3; i++) {
+    const bulut = document.createElement("span");
+    bulut.className = "bulut";
+    bulut.style.top = (12 + i * 18) + "%";
+    bulut.style.animationDelay = (i * 5) + "s";
+    alan.appendChild(bulut);
+  }
+};
   const alan = document.querySelector("#hava-efekti");
   if (!alan) return;
 
