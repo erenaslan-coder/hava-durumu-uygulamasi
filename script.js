@@ -119,7 +119,46 @@ async function havaDurumunuGetir(sehir) {
     mesaj.textContent = hata.message || t("genericError");
   }
 }
+function ekranaYaz() {
+  if (!sonArama) return;
 
+  const { konum, hava, gunluk, saatlik } = sonArama;
+  const havaBilgisi = havaKodlari[hava.weather_code] || ["Bilinmiyor", "Unknown", "🌡️"];
+  const aciklama = dil === "tr" ? havaBilgisi[0] : havaBilgisi[1];
+  const emoji = havaBilgisi[2];
+
+  document.querySelector("#sehir-adi").textContent =
+    konum.country ? `${konum.name}, ${konum.country}` : konum.name;
+
+  document.querySelector("#sicaklik").textContent = sicaklikYaz(hava.temperature_2m);
+  document.querySelector("#ikon").textContent = emoji;
+  document.querySelector("#durum").textContent = aciklama;
+  document.querySelector("#nem").textContent = `%${hava.relative_humidity_2m}`;
+  document.querySelector("#ruzgar").textContent = `${hava.wind_speed_10m} ${t("windUnit")}`;
+
+  tahminiYaz(gunluk);
+  saatlikTahminiYaz(saatlik, hava.time);
+  sicaklikGrafiginiCiz(saatlik, hava.time);
+  arkaPlaniDegistir(hava.weather_code);
+
+  const kod = hava.weather_code;
+  const alan = document.querySelector("#hava-efekti");
+
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99].includes(kod)) {
+    yagmurEfektiOlustur();
+
+  } else if ([71, 73, 75, 77, 85, 86].includes(kod)) {
+    karEfektiOlustur();
+
+  } else if ([2, 3].includes(kod)) {
+    bulutEfektiOlustur();
+
+  } else if (alan) {
+    alan.innerHTML = "";
+  }
+
+  sonuc.classList.remove("gizli");
+}
 
 function sicaklikYaz(celsius) {
   if (birimSecici.value === "F") return `${Math.round((celsius * 9) / 5 + 32)}°F`;
