@@ -476,3 +476,22 @@ function bulutEfektiOlustur() {
     alan.appendChild(bulut);
   }
 }
+function karEfektiOlustur() {
+  const alan = document.querySelector("#hava-efekti");
+
+  if (!alan) return;
+
+  alan.innerHTML = "";
+
+  for (let i = 0; i < 50; i++) {
+    const kar = document.createElement("span");
+
+    kar.className = "kar-tanesi";
+    kar.textContent = "❄";
+    kar.style.left = Math.random() * 100 + "%";
+    kar.style.animationDelay = Math.random() * 5 + "s";
+    kar.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    alan.appendChild(kar);
+  }
+}
