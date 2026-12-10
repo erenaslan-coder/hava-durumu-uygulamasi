@@ -168,7 +168,7 @@ console.log("Hava kodu:", kod);
   }
 }
 
-function bulutEfektiOlustur() {
+console.log(typeof bulutEfektiOlustur);
   const alan = document.querySelector("#hava-efekti");
   if (!alan) return;
 
