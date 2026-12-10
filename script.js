@@ -120,6 +120,7 @@ async function havaDurumunuGetir(sehir) {
   }
 }
 
+
 function ekranaYaz() {
   if (!sonArama) return;
 
@@ -147,19 +148,17 @@ function ekranaYaz() {
 
   if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99].includes(kod)) {
     yagmurEfektiOlustur();
-
   } else if ([71, 73, 75, 77, 85, 86].includes(kod)) {
     karEfektiOlustur();
-
   } else if ([2, 3, 45, 48].includes(kod)) {
     bulutEfektiOlustur();
-
   } else if (alan) {
     alan.innerHTML = "";
   }
-}
+
   sonuc.classList.remove("gizli");
 }
+
 
 function sicaklikYaz(celsius) {
   if (birimSecici.value === "F") return `${Math.round((celsius * 9) / 5 + 32)}°F`;
