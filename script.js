@@ -157,7 +157,7 @@ function ekranaYaz() {
   } else if (alan) {
     alan.innerHTML = "";
   }
-
+}
   sonuc.classList.remove("gizli");
 }
 
