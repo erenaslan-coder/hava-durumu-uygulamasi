@@ -476,11 +476,10 @@ function bulutEfektiOlustur() {
 }
 function karEfektiOlustur() {
   const alan = document.querySelector("#hava-efekti");
-
   if (!alan) return;
 
   alan.innerHTML = "";
-  
+
   for (let i = 0; i < 50; i++) {
     const kar = document.createElement("span");
 
