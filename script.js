@@ -186,7 +186,7 @@ function bulutEfektiOlustur() {
   } else if ([71, 73, 75, 77, 85, 86].includes(kod)) {
     karEfektiOlustur();
 
-  } else if ([2, 3].includes(kod)) {
+  } else if ([2, 3, 45, 48].includes(kod)) {
     bulutEfektiOlustur();
 
   } else if (alan) {
