@@ -139,6 +139,11 @@ function ekranaYaz() {
   saatlikTahminiYaz(saatlik, hava.time);
   sicaklikGrafiginiCiz(saatlik, hava.time);
   arkaPlaniDegistir(hava.weather_code);
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99].includes(hava.weather_code)) {
+  yagmurEfektiOlustur();
+} else {
+  document.querySelector("#hava-efekti").innerHTML = "";
+}
 
   sonuc.classList.remove("gizli");
 }
