@@ -267,3 +267,16 @@ main.kart {
   background: var(--surface);
   border-radius: 14px;
 }
+.grafik-bolum {
+  background: transparent;
+}
+
+.grafik-kapsayici {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+#sicaklik-grafigi {
+  background: transparent !important;
+}
