@@ -480,7 +480,8 @@ function karEfektiOlustur() {
   if (!alan) return;
 
   alan.innerHTML = "";
-
+console.log("Kar efekti başlatıldı");
+console.log("Efekt alanı:", alan);
   for (let i = 0; i < 50; i++) {
     const kar = document.createElement("span");
 
