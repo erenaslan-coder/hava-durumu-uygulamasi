@@ -308,3 +308,40 @@ main.kart {
 body.karanlik #hava-efekti {
   opacity: 0.8;
 }
+/* Kar yağışı */
+.kar-tanesi {
+  position: absolute;
+  top: -20px;
+  color: white;
+  font-size: 14px;
+  animation: karDus linear infinite;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+}
+
+@keyframes karDus {
+  to {
+    transform: translateY(110vh) translateX(35px);
+  }
+}
+
+/* Hareketli bulutlar */
+.bulut {
+  position: absolute;
+  width: 150px;
+  height: 45px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    25px -18px 0 5px rgba(255, 255, 255, 0.35),
+    65px -8px 0 2px rgba(255, 255, 255, 0.35);
+  animation: bulutHareket 18s linear infinite alternate;
+}
+
+@keyframes bulutHareket {
+  from {
+    transform: translateX(-180px);
+  }
+  to {
+    transform: translateX(calc(100vw + 180px));
+  }
+}
