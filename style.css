@@ -347,3 +347,47 @@ body.karanlik #hava-efekti {
     transform: translateX(calc(100vw + 180px));
   }
 }
+
+.favori-alani {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.favori-alani h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.favoriler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.favoriler > div {
+  display: flex;
+  gap: 5px;
+}
+
+.favoriler button {
+  padding: 9px 13px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+  transition: 0.2s;
+}
+
+.favoriler button:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.favoriler button:last-child {
+  background: #e05252;
+}
