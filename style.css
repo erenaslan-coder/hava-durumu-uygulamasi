@@ -352,12 +352,14 @@ body.karanlik #hava-efekti {
   width: 100%;
   margin-top: 20px;
   padding: 16px;
-  background: var(--card);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .favori-alani h3 {
+  color: var(--text);
   margin-top: 0;
   margin-bottom: 14px;
 }
@@ -365,6 +367,7 @@ body.karanlik #hava-efekti {
 .favoriler {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -374,46 +377,12 @@ body.karanlik #hava-efekti {
 }
 
 .favoriler button {
-  padding: 9px 13px;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
   background: var(--primary);
   color: white;
-  transition: 0.2s;
-}
-
-.favoriler button:hover {
-  transform: translateY(-2px);
-  opacity: 0.85;
+  padding: 10px 14px;
+  border-radius: 10px;
 }
 
 .favoriler button:last-child {
   background: #e05252;
-}
-.favori-alani {
-  margin-top: 20px;
-  padding: 15px;
-  background: var(--card);
-  color: var(--text);
-  border-radius: 15px;
-}
-
-.favoriler {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.favoriler button {
-  padding: 10px 14px;
-  border: none;
-  border-radius: 10px;
-  background: var(--primary);
-  color: white;
-  cursor: pointer;
-}
-
-.favoriler button:hover {
-  opacity: 0.85;
 }
