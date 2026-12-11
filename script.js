@@ -508,3 +508,16 @@ function karEfektiOlustur() {
     alan.appendChild(kar);
   }
 }
+function favoriyeEkle(sehir) {
+  const onceki = JSON.parse(localStorage.getItem("favoriSehirler")) || [];
+
+  if (onceki.includes(sehir)) {
+    alert("Bu şehir zaten favorilerinde.");
+    return;
+  }
+
+  onceki.push(sehir);
+  localStorage.setItem("favoriSehirler", JSON.stringify(onceki));
+
+  favorileriGoster();
+}
