@@ -527,6 +527,7 @@ function favorileriGoster() {
 
   favorilerKutusu.innerHTML = "";
   favoriAlani.classList.toggle("gizli", sehirler.length === 0);
+  favoriAlani.classList.toggle("gizli", sehirler.length === 0);
 
   sehirler.forEach((sehir) => {
     const satir = document.createElement("div");
