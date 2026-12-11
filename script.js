@@ -355,6 +355,7 @@ if (localStorage.getItem("tema") === "karanlik") document.body.classList.add("ka
 diliUygula();
 temayiUygula();
 gecmisiGoster();
+favorileriGoster();
 
 function sicaklikGrafiginiCiz(saatlik, simdikiSaat) {
   const canvas = document.querySelector("#sicaklik-grafigi");
