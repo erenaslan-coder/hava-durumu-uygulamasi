@@ -521,3 +521,33 @@ function favoriyeEkle(sehir) {
 
   favorileriGoster();
 }
+function favorileriGoster() {
+  const sehirler = JSON.parse(localStorage.getItem("favoriSehirler")) || [];
+
+  favorilerKutusu.innerHTML = "";
+  favoriAlani.classList.toggle("gizli", sehirler.length === 0);
+
+  sehirler.forEach((sehir) => {
+    const satir = document.createElement("div");
+
+    const buton = document.createElement("button");
+    buton.textContent = "⭐ " + sehir;
+
+    buton.addEventListener("click", () => {
+      havaDurumunuGetir(sehir);
+    });
+
+    const sil = document.createElement("button");
+    sil.textContent = "✖";
+
+    sil.addEventListener("click", () => {
+      const yeniListe = sehirler.filter((ad) => ad !== sehir);
+      localStorage.setItem("favoriSehirler", JSON.stringify(yeniListe));
+      favorileriGoster();
+    });
+
+    satir.appendChild(buton);
+    satir.appendChild(sil);
+    favorilerKutusu.appendChild(satir);
+  });
+}
