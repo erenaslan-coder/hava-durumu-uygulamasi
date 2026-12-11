@@ -391,3 +391,29 @@ body.karanlik #hava-efekti {
 .favoriler button:last-child {
   background: #e05252;
 }
+.favori-alani {
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 15px;
+}
+
+.favoriler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.favoriler button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.favoriler button:hover {
+  opacity: 0.85;
+}
