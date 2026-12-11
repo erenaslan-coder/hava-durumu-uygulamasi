@@ -139,7 +139,21 @@ function ekranaYaz() {
   document.querySelector("#durum").textContent = aciklama;
   document.querySelector("#nem").textContent = `%${hava.relative_humidity_2m}`;
   document.querySelector("#ruzgar").textContent = `${hava.wind_speed_10m} ${t("windUnit")}`;
+const favoriButonu = document.querySelector("#favori-ekle");
 
+if (favoriButonu) {
+  favoriButonu.remove();
+}
+
+const yeniButon = document.createElement("button");
+yeniButon.id = "favori-ekle";
+yeniButon.textContent = "⭐ Favorilere ekle";
+
+yeniButon.addEventListener("click", () => {
+  favoriyeEkle(konum.name);
+});
+
+document.querySelector("#sonuc").appendChild(yeniButon);
   tahminiYaz(gunluk);
   saatlikTahminiYaz(saatlik, hava.time);
   sicaklikGrafiginiCiz(saatlik, hava.time);
