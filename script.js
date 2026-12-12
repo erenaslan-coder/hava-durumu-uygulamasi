@@ -116,8 +116,26 @@ async function havaDurumunuGetir(sehir) {
 };
 
     ekranaYaz();
-    gecmiseEkle(konum.name);
-    mesaj.textContent = "";
+gecmiseEkle(konum.name);
+mesaj.textContent = "";
+
+const uyarilar = havaUyarisiGoster(konum.name, havaVerisi.hourly);
+
+uyariListesi.innerHTML = "";
+
+if (uyarilar.length > 0) {
+  uyarilar.forEach((uyari) => {
+    const p = document.createElement("p");
+    p.textContent = uyari;
+    uyariListesi.appendChild(p);
+  });
+} else {
+  const p = document.createElement("p");
+  p.textContent = "☀️ Bu şehir için yağmur veya kar uyarısı yok.";
+  uyariListesi.appendChild(p);
+}
+
+havaUyarilari.classList.remove("gizli");
 
   } catch (hata) {
     mesaj.textContent = hata.message || t("genericError");
