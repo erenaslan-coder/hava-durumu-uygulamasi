@@ -524,6 +524,7 @@ function favoriyeEkle(sehir) {
   localStorage.setItem("favoriSehirler", JSON.stringify(onceki));
 
   favorileriGoster();
+  favoriUyarilariniKontrolEt();
 }
 function favorileriGoster() {
   const sehirler = JSON.parse(localStorage.getItem("favoriSehirler")) || [];
