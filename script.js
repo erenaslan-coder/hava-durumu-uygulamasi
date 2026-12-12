@@ -575,27 +575,26 @@ function favorileriGoster() {
   });
 }
 
+
 function havaUyarisiGoster(sehir, saatlik) {
   const kodlar = saatlik.weather_code || [];
   const saatler = saatlik.time || [];
-
   const uyarilar = [];
-
   const simdi = new Date();
 
-for (let i = 0; i < kodlar.length; i++) {
-  const tahminSaati = saatler[i];
+  for (let i = 0; i < kodlar.length; i++) {
+    const tahminSaati = saatler[i];
 
-  if (!tahminSaati) continue;
+    if (!tahminSaati) continue;
 
-  const fark = new Date(tahminSaati).getTime() - simdi.getTime();
+    const fark = new Date(tahminSaati).getTime() - simdi.getTime();
 
-  if (fark < 0) continue;
+    if (fark < 0) continue;
+    if (fark >= 24 * 60 * 60 * 1000) break;
 
-  if (fark >= 24 * 60 * 60 * 1000) break;
+    const kod = kodlar[i];
+    const saat = tahminSaati.split("T")[1].slice(0, 5);
 
-  const kod = kodlar[i];
-  const saat = saatler[i].split("T")[1].slice(0, 
     if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(kod)) {
       uyarilar.push(`🌧️ ${sehir}: Saat ${saat}'de yağmur bekleniyor.`);
       break;
@@ -609,6 +608,7 @@ for (let i = 0; i < kodlar.length; i++) {
 
   return uyarilar;
 }
+
 
 async function favoriUyarilariniKontrolEt() {
   const sehirler =
