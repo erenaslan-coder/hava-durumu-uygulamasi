@@ -576,3 +576,49 @@ function havaUyarisiGoster(sehir, saatlik) {
 
   return uyarilar;
 }
+async function favoriUyarilariniKontrolEt() {
+  const sehirler =
+    JSON.parse(localStorage.getItem("favoriSehirler")) || [];
+
+  uyariListesi.innerHTML = "";
+
+  if (sehirler.length === 0) {
+    havaUyarilari.classList.add("gizli");
+    return;
+  }
+
+  havaUyarilari.classList.remove("gizli");
+
+  for (const sehir of sehirler) {
+    try {
+      const konumVerisi = await veriGetir(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(sehir)}&count=1&language=${dil}&format=json`
+      );
+
+      const konum = konumVerisi.results?.[0];
+      if (!konum) continue;
+
+      const veri = await veriGetir(
+        `https://api.open-meteo.com/v1/forecast?latitude=${konum.latitude}&longitude=${konum.longitude}&hourly=weather_code&forecast_days=2&timezone=auto`
+      );
+
+      const uyarilar = havaUyarisiGoster(sehir, veri.hourly);
+
+      if (uyarilar.length > 0) {
+        uyarilar.forEach((uyari) => {
+          const p = document.createElement("p");
+          p.textContent = uyari;
+          uyariListesi.appendChild(p);
+        });
+      }
+    } catch (hata) {
+      console.error(sehir, hata);
+    }
+  }
+
+  if (!uyariListesi.children.length) {
+    const p = document.createElement("p");
+    p.textContent = "☀️ Favori şehirlerinde yağmur veya kar uyarısı yok.";
+    uyariListesi.appendChild(p);
+  }
+}
