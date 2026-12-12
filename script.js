@@ -587,7 +587,8 @@ function havaUyarisiGoster(sehir, saatlik) {
 
     if (!tahminSaati) continue;
 
-    const fark = new Date(tahminSaati).getTime() - simdi.getTime();
+    const fark =
+      new Date(tahminSaati).getTime() - simdi.getTime();
 
     if (fark < 0) continue;
     if (fark >= 24 * 60 * 60 * 1000) break;
