@@ -554,3 +554,25 @@ function favorileriGoster() {
     favorilerKutusu.appendChild(satir);
   });
 }
+function havaUyarisiGoster(sehir, saatlik) {
+  const kodlar = saatlik.weather_code || [];
+  const saatler = saatlik.time || [];
+
+  const uyarilar = [];
+
+  for (let i = 0; i < Math.min(kodlar.length, 24); i++) {
+    const kod = kodlar[i];
+
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(kod)) {
+      uyarilar.push(`🌧️ ${sehir}: Yağmur bekleniyor.`);
+      break;
+    }
+
+    if ([71, 73, 75, 77, 85, 86].includes(kod)) {
+      uyarilar.push(`❄️ ${sehir}: Kar bekleniyor.`);
+      break;
+    }
+  }
+
+  return uyarilar;
+}
