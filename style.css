@@ -395,3 +395,43 @@ body.karanlik .favori-alani {
 body.karanlik .favori-alani h3 {
   color: #e6eef5;
 }
+
+/* Hava durumu uyarı kartları */
+.hava-uyarilari {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff4e5;
+  border: 1px solid #f5c27a;
+}
+
+.hava-uyarilari h3 {
+  margin-top: 0;
+  color: #9a5800;
+}
+
+#uyari-listesi p {
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #ffe0b2;
+  color: #713f00;
+  font-weight: 600;
+  border-left: 5px solid #f59e0b;
+}
+
+/* Karanlık tema */
+body.karanlik .hava-uyarilari {
+  background: #294457;
+  border-color: #486581;
+}
+
+body.karanlik .hava-uyarilari h3 {
+  color: #ffe0a3;
+}
+
+body.karanlik #uyari-listesi p {
+  background: #3b5266;
+  color: #fff0cf;
+  border-left-color: #fbbf24;
+}
