@@ -358,6 +358,7 @@ diliUygula();
 temayiUygula();
 gecmisiGoster();
 favorileriGoster();
+favoriUyarilariniKontrolEt();
 
 function sicaklikGrafiginiCiz(saatlik, simdikiSaat) {
   const canvas = document.querySelector("#sicaklik-grafigi");
