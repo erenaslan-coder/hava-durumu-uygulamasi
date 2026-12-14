@@ -580,10 +580,8 @@ function havaUyarisiGoster(sehir, saatlik) {
   const kodlar = saatlik.weather_code || [];
   const saatler = saatlik.time || [];
   const uyarilar = [];
-  const simdi = new Date();
 
-  let yagmurBulundu = false;
-  let karBulundu = false;
+  const simdi = new Date();
 
   for (let i = 0; i < kodlar.length; i++) {
     const tahminSaati = saatler[i];
@@ -599,27 +597,17 @@ function havaUyarisiGoster(sehir, saatlik) {
     const kod = kodlar[i];
     const saat = tahminSaati.split("T")[1].slice(0, 5);
 
-    if (
-      !yagmurBulundu &&
-      [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(kod)
-    ) {
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(kod)) {
       uyarilar.push(
         `🌧️ ${sehir}: Saat ${saat}'de yağmur bekleniyor.`
       );
-      yagmurBulundu = true;
     }
 
-    if (
-      !karBulundu &&
-      [71, 73, 75, 77, 85, 86].includes(kod)
-    ) {
+    if ([71, 73, 75, 77, 85, 86].includes(kod)) {
       uyarilar.push(
         `❄️ ${sehir}: Saat ${saat}'de kar bekleniyor.`
       );
-      karBulundu = true;
     }
-
-    if (yagmurBulundu && karBulundu) break;
   }
 
   return uyarilar;
