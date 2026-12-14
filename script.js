@@ -582,6 +582,26 @@ function havaUyarisiGoster(sehir, saatlik) {
   const uyarilar = [];
 
   const simdi = new Date();
+  let grup = null;
+
+  function grubuBitir() {
+    if (!grup) return;
+
+    const baslangic = grup.baslangic;
+    const bitis = grup.bitis;
+
+    if (baslangic === bitis) {
+      uyarilar.push(
+        `${grup.emoji} ${sehir}: Saat ${baslangic}'de ${grup.metin} bekleniyor.`
+      );
+    } else {
+      uyarilar.push(
+        `${grup.emoji} ${sehir}: ${baslangic}–${bitis} arasında ${grup.metin} bekleniyor.`
+      );
+    }
+
+    grup = null;
+  }
 
   for (let i = 0; i < kodlar.length; i++) {
     const tahminSaati = saatler[i];
@@ -597,18 +617,53 @@ function havaUyarisiGoster(sehir, saatlik) {
     const kod = kodlar[i];
     const saat = tahminSaati.split("T")[1].slice(0, 5);
 
+    let yeniTip = null;
+
     if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(kod)) {
-      uyarilar.push(
-        `🌧️ ${sehir}: Saat ${saat}'de yağmur bekleniyor.`
-      );
+      yeniTip = {
+        emoji: "🌧️",
+        metin: "yağmur"
+      };
     }
 
     if ([71, 73, 75, 77, 85, 86].includes(kod)) {
-      uyarilar.push(
-        `❄️ ${sehir}: Saat ${saat}'de kar bekleniyor.`
-      );
+      yeniTip = {
+        emoji: "❄️",
+        metin: "kar"
+      };
+    }
+
+    if (!yeniTip) {
+      grubuBitir();
+      continue;
+    }
+
+    const oncekiSaat = grup
+      ? new Date(grup.sonZaman).getTime()
+      : null;
+
+    const simdikiSaat = new Date(tahminSaati).getTime();
+
+    const ardArda = grup &&
+      grup.metin === yeniTip.metin &&
+      simdikiSaat - oncekiSaat === 60 * 60 * 1000;
+
+    if (ardArda) {
+      grup.bitis = saat;
+      grup.sonZaman = tahminSaati;
+    } else {
+      grubuBitir();
+
+      grup = {
+        ...yeniTip,
+        baslangic: saat,
+        bitis: saat,
+        sonZaman: tahminSaati
+      };
     }
   }
+
+  grubuBitir();
 
   return uyarilar;
 }
