@@ -587,18 +587,13 @@ function havaUyarisiGoster(sehir, saatlik) {
   function grubuBitir() {
     if (!grup) return;
 
-    const baslangic = grup.baslangic;
-    const bitis = grup.bitis;
+    const metin = grup.baslangic === grup.bitis
+      ? `Saat ${grup.baslangic}`
+      : `${grup.baslangic}–${grup.bitis} arasında`;
 
-    if (baslangic === bitis) {
-      uyarilar.push(
-        `${grup.emoji} ${sehir}: Saat ${baslangic}'de ${grup.metin} bekleniyor.`
-      );
-    } else {
-      uyarilar.push(
-        `${grup.emoji} ${sehir}: ${baslangic}–${bitis} arasında ${grup.metin} bekleniyor.`
-      );
-    }
+    uyarilar.push(
+      `${grup.emoji} ${sehir}: ${metin} ${grup.seviye} ${grup.metin} bekleniyor.`
+    );
 
     grup = null;
   }
@@ -619,17 +614,29 @@ function havaUyarisiGoster(sehir, saatlik) {
 
     let yeniTip = null;
 
-    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(kod)) {
+    if ([51, 56, 61, 66, 80, 85].includes(kod)) {
       yeniTip = {
         emoji: "🌧️",
-        metin: "yağmur"
+        metin: "yağmur",
+        seviye: "Hafif"
       };
-    }
-
-    if ([71, 73, 75, 77, 85, 86].includes(kod)) {
+    } else if ([53, 63, 81, 71, 73].includes(kod)) {
+      yeniTip = {
+        emoji: "🌧️",
+        metin: "yağmur",
+        seviye: "Orta şiddetli"
+      };
+    } else if ([55, 57, 65, 67, 82, 75, 86].includes(kod)) {
+      yeniTip = {
+        emoji: "🌧️",
+        metin: "yağmur",
+        seviye: "Kuvvetli"
+      };
+    } else if (kod === 77) {
       yeniTip = {
         emoji: "❄️",
-        metin: "kar"
+        metin: "kar",
+        seviye: "Hafif"
       };
     }
 
@@ -638,15 +645,13 @@ function havaUyarisiGoster(sehir, saatlik) {
       continue;
     }
 
-    const oncekiSaat = grup
-      ? new Date(grup.sonZaman).getTime()
-      : null;
-
-    const simdikiSaat = new Date(tahminSaati).getTime();
+    const simdikiZaman = new Date(tahminSaati).getTime();
 
     const ardArda = grup &&
       grup.metin === yeniTip.metin &&
-      simdikiSaat - oncekiSaat === 60 * 60 * 1000;
+      grup.seviye === yeniTip.seviye &&
+      simdikiZaman - new Date(grup.sonZaman).getTime() ===
+        60 * 60 * 1000;
 
     if (ardArda) {
       grup.bitis = saat;
