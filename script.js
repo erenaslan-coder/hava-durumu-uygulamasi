@@ -145,7 +145,7 @@ if (uyarilar.length > 0) {
   });
 } else {
   const p = document.createElement("p");
-  p.textContent = "☀️ Bu şehir için yağmur veya kar uyarısı yok.";
+  p.textContent = t("noAlerts");
   uyariListesi.appendChild(p);
 }
 
@@ -728,7 +728,7 @@ async function favoriUyarilariniKontrolEt() {
 
   if (!uyariListesi.children.length) {
     const p = document.createElement("p");
-    p.textContent = "☀️ Favori şehirlerinde yağmur veya kar uyarısı yok.";
+   p.textContent = t("favoriteNoAlerts");
     uyariListesi.appendChild(p);
   }
 }
