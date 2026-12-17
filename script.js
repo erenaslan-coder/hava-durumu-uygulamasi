@@ -64,7 +64,7 @@ moderate: "Orta şiddetli",
 heavy: "Kuvvetli",
 expected: "bekleniyor",
 noAlerts: "☀️ Bu şehir için yağmur veya kar uyarısı yok.",
-favoriteNoAlerts: "☀️ Favori şehirlerinde yağmur veya kar uyarısı yok." locale: "tr-TR" },
+favoriteNoAlerts: "☀️ Favori şehirlerinde yağmur veya kar uyarısı yok." ,locale: "tr-TR" },
   en: { pageTitle: "Weather", title: "Weather", subtitle: "Enter a city to see the current weather.", cityLabel: "City name", placeholder: "Example: London", search: "Search", useLocation: "📍 Use my location", unit: "Temperature unit:", language: "Language:", humidity: "Humidity", wind: "Wind", forecast: "7-day forecast", hourlyForecast: "Hourly Forecast",recentSearches: "Recent searches", loading: "Loading...", cityNotFound: "City not found. Check the spelling and try again.", genericError: "Something went wrong. Please try again.", currentLocation: "Current location", gettingLocation: "Getting your location...", noGeolocation: "Your browser does not support location services.", weatherError: "Weather data could not be retrieved. Please try again.", locationDenied: "Location permission was not granted. You can search by city name.", themeLabel: "Enable dark theme", themeLabelDark: "Enable light theme", windUnit: "km/h", temperatureChart: "Hourly Temperature Chart", rain: "rain",
 snow: "snow",
 light: "Light",
@@ -72,7 +72,7 @@ moderate: "Moderate",
 heavy: "Heavy",
 expected: "expected",
 noAlerts: "☀️ No rain or snow alerts for this city.",
-favoriteNoAlerts: "☀️ No rain or snow alerts in your favorite cities."locale: "en-US" }
+favoriteNoAlerts: "☀️ No rain or snow alerts in your favorite cities.",locale: "en-US" }
 };
 
 function t(anahtar) {
@@ -334,7 +334,14 @@ function diliUygula() {
   ekranaYaz();
 }
 
-dilSecici.addEventListener("change", () => { dil = dilSecici.value; localStorage.setItem("dil", dil); diliUygula(); });
+dilSecici.addEventListener("change", () => {
+  dil = dilSecici.value;
+
+  localStorage.setItem("dil", dil);
+
+  diliUygula();
+  favoriUyarilariniKontrolEt();
+});
 
 function temayiUygula() {
   const karanlik = document.body.classList.contains("karanlik");
