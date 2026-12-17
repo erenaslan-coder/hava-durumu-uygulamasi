@@ -652,6 +652,14 @@ function havaUyarisiGoster(sehir, saatlik) {
       yeniTip = { emoji: "❄️", metin: t("snow"), seviye: t("heavy") };
     }
 
+    // Gök gürültülü fırtına
+else if ([95, 96, 97, 99].includes(kod)) {
+  yeniTip = {
+    emoji: "⛈️",
+    metin: t("storm"),
+    seviye: [97, 99].includes(kod) ? t("heavy") : t("moderate")
+  };
+}
     if (!yeniTip) {
       grubuBitir();
       continue;
