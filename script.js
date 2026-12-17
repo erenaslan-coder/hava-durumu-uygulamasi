@@ -57,8 +57,22 @@ const havaKodlari = {
 };
 
 const metinler = {
-  tr: { pageTitle: "Hava Durumu", title: "Hava Durumu", subtitle: "Bir şehir yaz ve güncel hava durumunu öğren.", cityLabel: "Şehir adı", placeholder: "Örnek: İstanbul", search: "Ara", useLocation: "📍 Konumumu kullan", unit: "Sıcaklık birimi:", language: "Dil:", humidity: "Nem", wind: "Rüzgâr", forecast: "7 günlük tahmin", hourlyForecast:"Saatlik Tahmin",recentSearches: "Son aramalar", loading: "Yükleniyor...", cityNotFound: "Şehir bulunamadı. Yazımı kontrol edip tekrar dene.", genericError: "Bir sorun oluştu. Tekrar dene.", currentLocation: "Mevcut konum", gettingLocation: "Konumun alınıyor...", noGeolocation: "Tarayıcın konum özelliğini desteklemiyor.", weatherError: "Hava durumu alınamadı. Tekrar dene.", locationDenied: "Konum izni verilmedi. Bir şehir adıyla arama yapabilirsin.", themeLabel: "Karanlık temayı aç", themeLabelDark: "Aydınlık temayı aç", windUnit: "km/sa", temperatureChart: "Saaatlik Sıcaklık Grafiği", locale: "tr-TR" },
-  en: { pageTitle: "Weather", title: "Weather", subtitle: "Enter a city to see the current weather.", cityLabel: "City name", placeholder: "Example: London", search: "Search", useLocation: "📍 Use my location", unit: "Temperature unit:", language: "Language:", humidity: "Humidity", wind: "Wind", forecast: "7-day forecast", hourlyForecast: "Hourly Forecast",recentSearches: "Recent searches", loading: "Loading...", cityNotFound: "City not found. Check the spelling and try again.", genericError: "Something went wrong. Please try again.", currentLocation: "Current location", gettingLocation: "Getting your location...", noGeolocation: "Your browser does not support location services.", weatherError: "Weather data could not be retrieved. Please try again.", locationDenied: "Location permission was not granted. You can search by city name.", themeLabel: "Enable dark theme", themeLabelDark: "Enable light theme", windUnit: "km/h", temperatureChart: "Hourly Temperature Chart", locale: "en-US" }
+  tr: { pageTitle: "Hava Durumu", title: "Hava Durumu", subtitle: "Bir şehir yaz ve güncel hava durumunu öğren.", cityLabel: "Şehir adı", placeholder: "Örnek: İstanbul", search: "Ara", useLocation: "📍 Konumumu kullan", unit: "Sıcaklık birimi:", language: "Dil:", humidity: "Nem", wind: "Rüzgâr", forecast: "7 günlük tahmin", hourlyForecast:"Saatlik Tahmin",recentSearches: "Son aramalar", loading: "Yükleniyor...", cityNotFound: "Şehir bulunamadı. Yazımı kontrol edip tekrar dene.", genericError: "Bir sorun oluştu. Tekrar dene.", currentLocation: "Mevcut konum", gettingLocation: "Konumun alınıyor...", noGeolocation: "Tarayıcın konum özelliğini desteklemiyor.", weatherError: "Hava durumu alınamadı. Tekrar dene.", locationDenied: "Konum izni verilmedi. Bir şehir adıyla arama yapabilirsin.", themeLabel: "Karanlık temayı aç", themeLabelDark: "Aydınlık temayı aç", windUnit: "km/sa", temperatureChart: "Saaatlik Sıcaklık Grafiği",rain: "yağmur",
+snow: "kar",
+light: "Hafif",
+moderate: "Orta şiddetli",
+heavy: "Kuvvetli",
+expected: "bekleniyor",
+noAlerts: "☀️ Bu şehir için yağmur veya kar uyarısı yok.",
+favoriteNoAlerts: "☀️ Favori şehirlerinde yağmur veya kar uyarısı yok." locale: "tr-TR" },
+  en: { pageTitle: "Weather", title: "Weather", subtitle: "Enter a city to see the current weather.", cityLabel: "City name", placeholder: "Example: London", search: "Search", useLocation: "📍 Use my location", unit: "Temperature unit:", language: "Language:", humidity: "Humidity", wind: "Wind", forecast: "7-day forecast", hourlyForecast: "Hourly Forecast",recentSearches: "Recent searches", loading: "Loading...", cityNotFound: "City not found. Check the spelling and try again.", genericError: "Something went wrong. Please try again.", currentLocation: "Current location", gettingLocation: "Getting your location...", noGeolocation: "Your browser does not support location services.", weatherError: "Weather data could not be retrieved. Please try again.", locationDenied: "Location permission was not granted. You can search by city name.", themeLabel: "Enable dark theme", themeLabelDark: "Enable light theme", windUnit: "km/h", temperatureChart: "Hourly Temperature Chart", rain: "rain",
+snow: "snow",
+light: "Light",
+moderate: "Moderate",
+heavy: "Heavy",
+expected: "expected",
+noAlerts: "☀️ No rain or snow alerts for this city.",
+favoriteNoAlerts: "☀️ No rain or snow alerts in your favorite cities."locale: "en-US" }
 };
 
 function t(anahtar) {
@@ -586,11 +600,11 @@ function havaUyarisiGoster(sehir, saatlik) {
     if (!grup) return;
 
     const zaman = grup.baslangic === grup.bitis
-      ? `Saat ${grup.baslangic}`
-      : `${grup.baslangic}–${grup.bitis} arasında`;
+      ? `${dil === "tr" ? "Saat" : "At"} ${grup.baslangic}`
+      : `${grup.baslangic}–${grup.bitis}`;
 
     uyarilar.push(
-      `${grup.emoji} ${sehir}: ${zaman} ${grup.seviye} ${grup.metin} bekleniyor.`
+      `${grup.emoji} ${sehir}: ${zaman} ${grup.seviye} ${grup.metin} ${t("expected")}.`
     );
 
     grup = null;
@@ -613,20 +627,20 @@ function havaUyarisiGoster(sehir, saatlik) {
 
     // Yağmur
     if ([51, 56, 61, 66, 80].includes(kod)) {
-      yeniTip = { emoji: "🌧️", metin: "yağmur", seviye: "Hafif" };
+      yeniTip = { emoji: "🌧️", metin: t("rain"), seviye: t("light") };
     } else if ([53, 63, 81].includes(kod)) {
-      yeniTip = { emoji: "🌧️", metin: "yağmur", seviye: "Orta şiddetli" };
+      yeniTip = { emoji: "🌧️", metin: t("rain"), seviye: t("moderate") };
     } else if ([55, 57, 65, 67, 82].includes(kod)) {
-      yeniTip = { emoji: "🌧️", metin: "yağmur", seviye: "Kuvvetli" };
+      yeniTip = { emoji: "🌧️", metin: t("rain"), seviye: t("heavy") };
     }
 
     // Kar
     else if ([71, 77, 85].includes(kod)) {
-      yeniTip = { emoji: "❄️", metin: "kar", seviye: "Hafif" };
+      yeniTip = { emoji: "❄️", metin: t("snow"), seviye: t("light") };
     } else if (kod === 73) {
-      yeniTip = { emoji: "❄️", metin: "kar", seviye: "Orta şiddetli" };
+      yeniTip = { emoji: "❄️", metin: t("snow"), seviye: t("moderate") };
     } else if ([75, 86].includes(kod)) {
-      yeniTip = { emoji: "❄️", metin: "kar", seviye: "Kuvvetli" };
+      yeniTip = { emoji: "❄️", metin: t("snow"), seviye: t("heavy") };
     }
 
     if (!yeniTip) {
