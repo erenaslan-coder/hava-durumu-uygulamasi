@@ -629,7 +629,7 @@ function havaUyarisiGoster(sehir, saatlik) {
     if (fark < 0) continue;
     if (fark >= 24 * 60 * 60 * 1000) break;
 
-    const kod = kodlar[i];
+    const kod = 95;
     const saat = tahminSaati.split("T")[1].slice(0, 5);
 
     let yeniTip = null;
