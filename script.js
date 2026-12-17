@@ -574,8 +574,6 @@ function favorileriGoster() {
     favorilerKutusu.appendChild(satir);
   });
 }
-
-
 function havaUyarisiGoster(sehir, saatlik) {
   const kodlar = saatlik.weather_code || [];
   const saatler = saatlik.time || [];
@@ -587,12 +585,12 @@ function havaUyarisiGoster(sehir, saatlik) {
   function grubuBitir() {
     if (!grup) return;
 
-    const metin = grup.baslangic === grup.bitis
+    const zaman = grup.baslangic === grup.bitis
       ? `Saat ${grup.baslangic}`
       : `${grup.baslangic}–${grup.bitis} arasında`;
 
     uyarilar.push(
-      `${grup.emoji} ${sehir}: ${metin} ${grup.seviye} ${grup.metin} bekleniyor.`
+      `${grup.emoji} ${sehir}: ${zaman} ${grup.seviye} ${grup.metin} bekleniyor.`
     );
 
     grup = null;
@@ -603,8 +601,7 @@ function havaUyarisiGoster(sehir, saatlik) {
 
     if (!tahminSaati) continue;
 
-    const fark =
-      new Date(tahminSaati).getTime() - simdi.getTime();
+    const fark = new Date(tahminSaati).getTime() - simdi.getTime();
 
     if (fark < 0) continue;
     if (fark >= 24 * 60 * 60 * 1000) break;
@@ -614,30 +611,22 @@ function havaUyarisiGoster(sehir, saatlik) {
 
     let yeniTip = null;
 
-    if ([51, 56, 61, 66, 80, 85].includes(kod)) {
-      yeniTip = {
-        emoji: "🌧️",
-        metin: "yağmur",
-        seviye: "Hafif"
-      };
-    } else if ([53, 63, 81, 71, 73].includes(kod)) {
-      yeniTip = {
-        emoji: "🌧️",
-        metin: "yağmur",
-        seviye: "Orta şiddetli"
-      };
-    } else if ([55, 57, 65, 67, 82, 75, 86].includes(kod)) {
-      yeniTip = {
-        emoji: "🌧️",
-        metin: "yağmur",
-        seviye: "Kuvvetli"
-      };
-    } else if (kod === 77) {
-      yeniTip = {
-        emoji: "❄️",
-        metin: "kar",
-        seviye: "Hafif"
-      };
+    // Yağmur
+    if ([51, 56, 61, 66, 80].includes(kod)) {
+      yeniTip = { emoji: "🌧️", metin: "yağmur", seviye: "Hafif" };
+    } else if ([53, 63, 81].includes(kod)) {
+      yeniTip = { emoji: "🌧️", metin: "yağmur", seviye: "Orta şiddetli" };
+    } else if ([55, 57, 65, 67, 82].includes(kod)) {
+      yeniTip = { emoji: "🌧️", metin: "yağmur", seviye: "Kuvvetli" };
+    }
+
+    // Kar
+    else if ([71, 77, 85].includes(kod)) {
+      yeniTip = { emoji: "❄️", metin: "kar", seviye: "Hafif" };
+    } else if (kod === 73) {
+      yeniTip = { emoji: "❄️", metin: "kar", seviye: "Orta şiddetli" };
+    } else if ([75, 86].includes(kod)) {
+      yeniTip = { emoji: "❄️", metin: "kar", seviye: "Kuvvetli" };
     }
 
     if (!yeniTip) {
@@ -672,6 +661,8 @@ function havaUyarisiGoster(sehir, saatlik) {
 
   return uyarilar;
 }
+
+
 
 
 async function favoriUyarilariniKontrolEt() {
