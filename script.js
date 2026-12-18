@@ -282,6 +282,7 @@ document.querySelector("#sonuc").appendChild(yeniButon);
   tahminiYaz(gunluk);
   saatlikTahminiYaz(saatlik, hava.time);
   sicaklikGrafiginiCiz(saatlik, hava.time);
+  gunlukSicaklikGrafiginiCiz(gunluk);
   arkaPlaniDegistir(hava.weather_code);
 
   const kod = hava.weather_code;
