@@ -17,6 +17,13 @@ const uyariListesi = document.querySelector("#uyari-listesi");
 let sicaklikGrafigi = null;
 let sonArama = null;
 let dil = localStorage.getItem("dil") || "tr";
+function yuklemeyiGoster() {
+  yuklemeEkrani.classList.remove("gizli");
+}
+
+function yuklemeyiGizle() {
+  yuklemeEkrani.classList.add("gizli");
+}
 
 const havaKodlari = {
   0: ["Açık", "Clear sky", "☀️"],
