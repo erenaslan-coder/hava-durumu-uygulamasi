@@ -606,6 +606,74 @@ function sicaklikGrafiginiCiz(saatlik, simdikiSaat) {
     }
   });
 }
+let gunlukSicaklikGrafigi = null;
+
+function gunlukSicaklikGrafiginiCiz(gunluk) {
+  const canvas = document.querySelector("#gunluk-sicaklik-grafigi");
+
+  if (!canvas || !gunluk || !gunluk.time) return;
+
+  if (typeof Chart === "undefined") return;
+
+  if (gunlukSicaklikGrafigi) {
+    gunlukSicaklikGrafigi.destroy();
+  }
+
+  const enYuksek = gunluk.temperature_2m_max.map(deger =>
+    birimSecici.value === "F"
+      ? Math.round((deger * 9) / 5 + 32)
+      : Math.round(deger)
+  );
+
+  const enDusuk = gunluk.temperature_2m_min.map(deger =>
+    birimSecici.value === "F"
+      ? Math.round((deger * 9) / 5 + 32)
+      : Math.round(deger)
+  );
+
+  const etiketler = gunluk.time.map(tarih => tarih.slice(5));
+
+  gunlukSicaklikGrafigi = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: {
+      labels: etiketler,
+      datasets: [
+        {
+          label: dil === "tr" ? "En yüksek" : "Maximum",
+          data: enYuksek,
+          borderColor: "#f97316",
+          tension: 0.4
+        },
+        {
+          label: dil === "tr" ? "En düşük" : "Minimum",
+          data: enDusuk,
+          borderColor: "#38bdf8",
+          tension: 0.4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { color: "#ffffff" }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: "#ffffff" }
+        },
+        y: {
+          ticks: {
+            color: "#ffffff",
+            callback: value => value + "°"
+          }
+        }
+      }
+    }
+  });
+}
 
 function yagmurEfektiOlustur() {
   const alan = document.querySelector("#hava-efekti");
