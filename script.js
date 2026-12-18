@@ -469,17 +469,36 @@ function gecmiseEkle(sehir) {
 
 function gecmisiGoster() {
   const sehirler = JSON.parse(localStorage.getItem("arananSehirler")) || [];
+
   gecmisKutusu.innerHTML = "";
   gecmisAlani.classList.toggle("gizli", sehirler.length === 0);
 
   sehirler.forEach((sehir) => {
+    const satir = document.createElement("div");
+    satir.className = "gecmis-satiri";
+
     const buton = document.createElement("button");
     buton.textContent = sehir;
+
     buton.addEventListener("click", () => {
       sehirInput.value = sehir;
       havaDurumunuGetir(sehir);
     });
-    gecmisKutusu.appendChild(buton);
+
+    const silButonu = document.createElement("button");
+    silButonu.textContent = "✕";
+    silButonu.className = "gecmis-sil";
+
+    silButonu.addEventListener("click", () => {
+      const yeniListe = sehirler.filter((ad) => ad !== sehir);
+
+      localStorage.setItem("arananSehirler", JSON.stringify(yeniListe));
+      gecmisiGoster();
+    });
+
+    satir.appendChild(buton);
+    satir.appendChild(silButonu);
+    gecmisKutusu.appendChild(satir);
   });
 }
 
