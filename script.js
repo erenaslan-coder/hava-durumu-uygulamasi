@@ -1,6 +1,7 @@
 let aramaController = null;
 const form = document.querySelector("#arama-formu");
 const sehirInput = document.querySelector("#sehir");
+const yuklemeEkrani = document.querySelector("#yukleme-ekrani");
 const mesaj = document.querySelector("#mesaj");
 const sonuc = document.querySelector("#sonuc");
 const gecmisAlani = document.querySelector("#gecmis-alani");
