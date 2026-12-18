@@ -41,6 +41,43 @@ sehirInput.addEventListener("input", () => {
     }
   }, 300);
 });
+sehirInput.addEventListener("keydown", (olay) => {
+  const oneriler = sehirOnerileri.querySelectorAll(".sehir-onerisi");
+
+  if (oneriler.length === 0) return;
+
+  let seciliIndex = [...oneriler].findIndex((oge) =>
+    oge.classList.contains("secili")
+  );
+
+  if (olay.key === "ArrowDown") {
+    olay.preventDefault();
+
+    seciliIndex = (seciliIndex + 1) % oneriler.length;
+  } 
+  else if (olay.key === "ArrowUp") {
+    olay.preventDefault();
+
+    seciliIndex =
+      (seciliIndex - 1 + oneriler.length) % oneriler.length;
+  } 
+  else if (olay.key === "Enter" && seciliIndex !== -1) {
+    olay.preventDefault();
+    oneriler[seciliIndex].click();
+    return;
+  } 
+  else if (olay.key === "Escape") {
+    sehirOnerileri.innerHTML = "";
+    return;
+  } 
+  else {
+    return;
+  }
+
+  oneriler.forEach((oge, index) => {
+    oge.classList.toggle("secili", index === seciliIndex);
+  });
+});
 const yuklemeEkrani = document.querySelector("#yukleme-ekrani");
 const mesaj = document.querySelector("#mesaj");
 const sonuc = document.querySelector("#sonuc");
