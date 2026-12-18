@@ -106,7 +106,9 @@ form.addEventListener("submit", async (olay) => {
 
 async function havaDurumunuGetir(sehir) {
   if (!sehir) return;
-
+  
+yuklemeyiGoster();
+  
   mesaj.textContent = t("loading");
   sonuc.classList.add("gizli");
 
@@ -163,6 +165,8 @@ havaUyarilari.classList.remove("gizli");
 
   } catch (hata) {
     mesaj.textContent = hata.message || t("genericError");
+  } finally {
+    yuklemeyiGizle();
   }
 }
 
