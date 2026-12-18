@@ -495,3 +495,27 @@ body.karanlik #uyari-listesi p {
   background: #cbd5e1;
   color: #0f172a;
 }
+/* Arama geçmişi satırları */
+.gecmis-satiri {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0;
+}
+
+.gecmis-satiri button:first-child {
+  flex: 1;
+}
+
+.gecmis-sil {
+  background: #ef4444 !important;
+  color: white !important;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.gecmis-sil:hover {
+  background: #dc2626 !important;
+}
