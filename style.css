@@ -491,3 +491,7 @@ body.karanlik #uyari-listesi p {
 .sehir-onerisi:hover {
   background: #e2e8f0;
 }
+.sehir-onerisi.secili {
+  background: #cbd5e1;
+  color: #0f172a;
+}
