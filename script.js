@@ -2,6 +2,45 @@ let aramaController = null;
 const form = document.querySelector("#arama-formu");
 const sehirInput = document.querySelector("#sehir");
 const sehirOnerileri = document.querySelector("#sehir-onerileri");
+let onerıZamanlayici;
+
+sehirInput.addEventListener("input", () => {
+  clearTimeout(onerıZamanlayici);
+
+  const arananSehir = sehirInput.value.trim();
+
+  sehirOnerileri.innerHTML = "";
+
+  if (arananSehir.length < 2) return;
+
+  onerıZamanlayici = setTimeout(async () => {
+    try {
+      const cevap = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(arananSehir)}&count=5&language=${dil}&format=json`
+      );
+
+      const veri = await cevap.json();
+
+      sehirOnerileri.innerHTML = "";
+
+      (veri.results || []).forEach((sehir) => {
+        const onerı = document.createElement("div");
+        onerı.className = "sehir-onerisi";
+        onerı.textContent = `${sehir.name}${sehir.admin1 ? ", " + sehir.admin1 : ""}, ${sehir.country}`;
+
+        onerı.addEventListener("click", () => {
+          sehirInput.value = sehir.name;
+          sehirOnerileri.innerHTML = "";
+          havaDurumunuGetir(sehir.name);
+        });
+
+        sehirOnerileri.appendChild(onerı);
+      });
+    } catch (hata) {
+      console.error("Şehir önerileri alınamadı:", hata);
+    }
+  }, 300);
+});
 const yuklemeEkrani = document.querySelector("#yukleme-ekrani");
 const mesaj = document.querySelector("#mesaj");
 const sonuc = document.querySelector("#sonuc");
