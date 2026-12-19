@@ -261,7 +261,7 @@ main.kart {
 .grafik-kapsayici {
   position: relative;
   width: 100%;
-  height: 280px;
+  height: 210px;
   padding: 15px;
   box-sizing: border-box;
   background: var(--surface);
@@ -274,7 +274,7 @@ main.kart {
 .grafik-kapsayici {
   background: rgba(255, 255, 255, 0.06);
   border-radius: 16px;
-  padding: 16px;
+  padding: 10px;
 }
 
 #sicaklik-grafigi {
