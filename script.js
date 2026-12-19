@@ -675,6 +675,72 @@ function gunlukSicaklikGrafiginiCiz(gunluk) {
     }
   });
 }
+let yagisGrafigi = null;
+
+function yagisGrafiginiCiz(saatlik, simdikiSaat) {
+  const canvas = document.querySelector("#yagis-grafigi");
+
+  if (!canvas || !saatlik || !saatlik.time) return;
+
+  if (typeof Chart === "undefined") return;
+
+  let baslangic = saatlik.time.findIndex(
+    saat => saat >= simdikiSaat
+  );
+
+  if (baslangic === -1) baslangic = 0;
+
+  const bitis = Math.min(baslangic + 24, saatlik.time.length);
+
+  const saatler = saatlik.time.slice(baslangic, bitis);
+  const yagislar = saatlik.precipitation_probability.slice(
+    baslangic,
+    bitis
+  );
+
+  const etiketler = saatler.map(saat => saat.slice(11, 16));
+
+  if (yagisGrafigi) {
+    yagisGrafigi.destroy();
+  }
+
+  yagisGrafigi = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: {
+      labels: etiketler,
+      datasets: [{
+        label: dil === "tr" ? "Yağış İhtimali (%)" : "Precipitation Probability (%)",
+        data: yagislar,
+        borderColor: "#38bdf8",
+        backgroundColor: "rgba(56, 189, 248, 0.15)",
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          ticks: { color: "#ffffff", maxTicksLimit: 8 }
+        },
+        y: {
+          min: 0,
+          max: 100,
+          ticks: {
+            color: "#ffffff",
+            callback: value => value + "%"
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          labels: { color: "#ffffff" }
+        }
+      }
+    }
+  });
+}
 
 function yagmurEfektiOlustur() {
   const alan = document.querySelector("#hava-efekti");
