@@ -849,6 +849,7 @@ function havaUyarisiGoster(sehir, saatlik) {
 
   const simdi = new Date();
   let grup = null;
+  let ruzgarGrubu = null;
 
   function grubuBitir() {
     if (!grup) return;
