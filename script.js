@@ -843,6 +843,7 @@ function favorileriGoster() {
 }
 function havaUyarisiGoster(sehir, saatlik) {
   const kodlar = saatlik.weather_code || [];
+  const ruzgarHizlari = saatlik.wind_speed_10m || [];
   const saatler = saatlik.time || [];
   const uyarilar = [];
 
