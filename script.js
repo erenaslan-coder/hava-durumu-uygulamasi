@@ -866,6 +866,7 @@ function havaUyarisiGoster(sehir, saatlik) {
   }
 
   for (let i = 0; i < kodlar.length; i++) {
+    const ruzgar = ruzgarHizlari[i] ?? 0;
     const tahminSaati = saatler[i];
 
     if (!tahminSaati) continue;
