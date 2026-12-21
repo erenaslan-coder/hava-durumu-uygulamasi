@@ -564,8 +564,9 @@ function sicaklikGrafiginiCiz(saatlik, simdikiSaat) {
     },
 
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
+  responsive: true,
+  maintainAspectRatio: false,
+  animation: false,
       onClick: (event, elements) => {
   if (elements.length > 0) {
     const index = elements[0].index;
