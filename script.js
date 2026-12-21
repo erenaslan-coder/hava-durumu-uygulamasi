@@ -870,6 +870,19 @@ function havaUyarisiGoster(sehir, saatlik) {
     const tahminSaati = saatler[i];
 
     if (!tahminSaati) continue;
+    // Kuvvetli rüzgâr kontrolü
+if (ruzgar >= 40) {
+  if (!ruzgarGrubu) {
+    ruzgarGrubu = {
+      baslangic: tahminSaati.split("T")[1].slice(0, 5),
+      bitis: tahminSaati.split("T")[1].slice(0, 5),
+      sonZaman: tahminSaati
+    };
+  } else {
+    ruzgarGrubu.bitis = tahminSaati.split("T")[1].slice(0, 5);
+    ruzgarGrubu.sonZaman = tahminSaati;
+  }
+}
 
     const fark = new Date(tahminSaati).getTime() - simdi.getTime();
 
