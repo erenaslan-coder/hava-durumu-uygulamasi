@@ -947,11 +947,19 @@ else if ([95, 96, 97, 99].includes(kod)) {
       };
     }
   }
+grubuBitir();
 
-  grubuBitir();
+if (ruzgarGrubu) {
+  const zaman = ruzgarGrubu.baslangic === ruzgarGrubu.bitis
+    ? `${dil === "tr" ? "Saat" : "At"} ${ruzgarGrubu.baslangic}`
+    : `${ruzgarGrubu.baslangic}–${ruzgarGrubu.bitis}`;
 
-  return uyarilar;
+  uyarilar.push(
+    `💨 ${sehir}: ${zaman} ${dil === "tr" ? "kuvvetli rüzgâr (40 km/sa ve üzeri)" : "strong wind (40 km/h or higher)"} ${t("expected")}.`
+  );
 }
+
+return uyarilar;
 
 
 
