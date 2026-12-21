@@ -960,6 +960,7 @@ if (ruzgarGrubu) {
 }
 
 return uyarilar;
+}
 
 
 
