@@ -266,8 +266,10 @@ main.kart {
   overflow: hidden;
 }
 .grafik-alani canvas {
+  display: block;
   width: 100% !important;
   height: 100% !important;
+  min-height: 0;
 }
 #sicaklik-grafigi {
   background: transparent !important;
