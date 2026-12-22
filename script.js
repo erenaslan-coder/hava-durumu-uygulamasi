@@ -678,6 +678,7 @@ function gunlukSicaklikGrafiginiCiz(gunluk) {
   });
 }
 let yagisGrafigi = null;
+let ruzgarGrafigi = null;
 
 function yagisGrafiginiCiz(saatlik, simdikiSaat) {
   const canvas = document.querySelector("#yagis-grafigi");
