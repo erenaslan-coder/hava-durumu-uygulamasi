@@ -537,3 +537,16 @@ body.karanlik #uyari-listesi p {
 .gecmis-sil:hover {
   background: #dc2626 !important;
 }
+@media (max-width: 600px) {
+  .grafik-alani {
+    height: 230px;
+    padding: 10px;
+    margin-top: 14px;
+    border-radius: 14px;
+  }
+
+  .grafik-alani h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+}
