@@ -284,6 +284,7 @@ document.querySelector("#sonuc").appendChild(yeniButon);
   sicaklikGrafiginiCiz(saatlik, hava.time);
   gunlukSicaklikGrafiginiCiz(gunluk);
   yagisGrafiginiCiz(saatlik, hava.time);
+  ruzgarGrafiginiCiz(saatlik, hava.time);
   arkaPlaniDegistir(hava.weather_code);
 
   const kod = hava.weather_code;
