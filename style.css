@@ -281,6 +281,14 @@ main.kart {
   border-color: rgba(56, 189, 248, 0.4);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.23);
 }
+.grafik-alani h3 {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.3px;
+  text-align: left;
+}
 .grafik-alani canvas {
   display: block;
   width: 100% !important;
