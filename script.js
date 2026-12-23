@@ -745,6 +745,72 @@ function yagisGrafiginiCiz(saatlik, simdikiSaat) {
   });
 }
 
+function ruzgarGrafiginiCiz(saatlik, simdikiSaat) {
+  const canvas = document.querySelector("#ruzgar-grafigi");
+
+  if (!canvas || !saatlik || !saatlik.time) return;
+  if (typeof Chart === "undefined") return;
+
+  const ruzgarHizlari = saatlik.wind_speed_10m || [];
+
+  let baslangic = saatlik.time.findIndex(
+    saat => saat >= simdikiSaat
+  );
+
+  if (baslangic === -1) baslangic = 0;
+
+  const bitis = Math.min(baslangic + 24, saatlik.time.length);
+
+  const saatler = saatlik.time.slice(baslangic, bitis);
+  const ruzgar = ruzgarHizlari.slice(baslangic, bitis);
+
+  const etiketler = saatler.map(
+    saat => saat.slice(11, 16)
+  );
+
+  if (ruzgarGrafigi) ruzgarGrafigi.destroy();
+
+  ruzgarGrafigi = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: {
+      labels: etiketler,
+      datasets: [{
+        label: dil === "tr" ? "Rüzgâr Hızı (km/sa)" : "Wind Speed (km/h)",
+        data: ruzgar,
+        borderColor: "#f59e0b",
+        backgroundColor: "rgba(245, 158, 11, 0.15)",
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          ticks: {
+            color: "#ffffff",
+            maxTicksLimit: 8
+          }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: {
+            color: "#ffffff"
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          labels: {
+            color: "#ffffff"
+          }
+        }
+      }
+    }
+  });
+}
+
 function yagmurEfektiOlustur() {
   const alan = document.querySelector("#hava-efekti");
 
