@@ -597,3 +597,22 @@ body.karanlik #uyari-listesi p {
   font-size: 13px;
   font-weight: 600;
 }
+@media (max-width: 600px) {
+  #tahmin {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .gun {
+    padding: 13px 8px;
+    border-radius: 13px;
+  }
+
+  .gun .hava-emoji {
+    font-size: 26px;
+  }
+
+  .gun p:last-child {
+    font-size: 12px;
+  }
+}
