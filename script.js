@@ -327,6 +327,23 @@ function tahminiYaz(gunluk) {
       havaKodlari[gunluk.weather_code[index]] || ["", "", "🌡️"];
 
     const emoji = havaBilgisi[2];
+    const kod = gunluk.weather_code[index];
+
+let kartSinifi = "gun-normal";
+
+if (kod === 0 || kod === 1) {
+  kartSinifi = "gun-gunesli";
+} else if (kod === 2 || kod === 3) {
+  kartSinifi = "gun-bulutlu";
+} else if ([45, 48].includes(kod)) {
+  kartSinifi = "gun-sisli";
+} else if (kod >= 51 && kod <= 67 || kod >= 80 && kod <= 82) {
+  kartSinifi = "gun-yagmurlu";
+} else if (kod >= 71 && kod <= 86) {
+  kartSinifi = "gun-karli";
+} else if (kod >= 95 && kod <= 99) {
+  kartSinifi = "gun-firtinali";
+}
 
     const dusuk = tumDusukler[index];
     const yuksek = tumYuksekler[index];
