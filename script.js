@@ -352,7 +352,7 @@ if (kod === 0 || kod === 1) {
     const genislik = ((yuksek - dusuk) / fark) * 100;
 
     tahminKutusu.innerHTML += `
-      <article class="gun">
+     <article class="gun ${kartSinifi}">
         <p>${gun}</p>
         <p class="hava-emoji">${emoji}</p>
         <p>${sicaklikYaz(yuksek)} / ${sicaklikYaz(dusuk)}</p>
