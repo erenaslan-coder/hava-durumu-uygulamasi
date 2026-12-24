@@ -312,15 +312,39 @@ function tahminiYaz(gunluk) {
   const tahminKutusu = document.querySelector("#tahmin");
   tahminKutusu.innerHTML = "";
 
+  const tumDusukler = gunluk.temperature_2m_min;
+  const tumYuksekler = gunluk.temperature_2m_max;
+
+  const genelMin = Math.min(...tumDusukler);
+  const genelMax = Math.max(...tumYuksekler);
+  const fark = genelMax - genelMin || 1;
+
   gunluk.time.forEach((tarih, index) => {
-    const gun = new Date(`${tarih}T12:00:00`).toLocaleDateString(t("locale"), { weekday: "short" });
-    const havaBilgisi = havaKodlari[gunluk.weather_code[index]] || ["", "", "🌡️"];
+    const gun = new Date(`${tarih}T12:00:00`)
+      .toLocaleDateString(t("locale"), { weekday: "short" });
+
+    const havaBilgisi =
+      havaKodlari[gunluk.weather_code[index]] || ["", "", "🌡️"];
+
     const emoji = havaBilgisi[2];
+
+    const dusuk = tumDusukler[index];
+    const yuksek = tumYuksekler[index];
+
+    const baslangic = ((dusuk - genelMin) / fark) * 100;
+    const genislik = ((yuksek - dusuk) / fark) * 100;
+
     tahminKutusu.innerHTML += `
       <article class="gun">
         <p>${gun}</p>
         <p class="hava-emoji">${emoji}</p>
-        <p>${sicaklikYaz(gunluk.temperature_2m_max[index])} / ${sicaklikYaz(gunluk.temperature_2m_min[index])}</p>
+        <p>${sicaklikYaz(yuksek)} / ${sicaklikYaz(dusuk)}</p>
+
+        <div class="sicaklik-aralik">
+          <div class="sicaklik-aralik-cizgi"
+               style="left: ${baslangic}%; width: ${genislik}%;">
+          </div>
+        </div>
       </article>`;
   });
 }
