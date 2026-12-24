@@ -68,10 +68,53 @@ input:focus { box-shadow: 0 0 0 3px rgba(20, 120, 184, 0.2); }
   margin-top: 28px;
 }
 #sehir-adi { font-size: 23px; }
-.ana-bilgi { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 20px 0; font-size: 48px; }
-#sicaklik { font-size: 42px; }
-#durum { font-size: 17px; font-weight: 600; }
-.detaylar { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; color: var(--muted); }
+.ana-bilgi {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 25px 0 12px;
+  padding: 20px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.13),
+    rgba(14, 116, 144, 0.05)
+  );
+}
+
+#ikon {
+  font-size: 76px;
+  line-height: 1;
+}
+
+#sicaklik {
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+#durum {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 12px 0 22px;
+}
+
+.detaylar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  color: var(--muted);
+}
+
+.detaylar p {
+  margin: 0;
+  padding: 16px 10px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  font-size: 14px;
+}
 
 .tahmin-alani, .gecmis-alani { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--border); }
 .tahmin-alani h3, .gecmis-alani h3 { font-size: 18px; margin-bottom: 16px; }
