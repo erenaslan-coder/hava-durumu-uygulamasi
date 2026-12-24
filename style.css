@@ -639,3 +639,38 @@ body.karanlik #uyari-listesi p {
     #f97316
   );
 }
+/* Hava durumuna göre tahmin kartı renkleri */
+
+.gun-gunesli {
+  background: linear-gradient(145deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.08));
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.gun-bulutlu {
+  background: linear-gradient(145deg, rgba(148, 163, 184, 0.25), rgba(100, 116, 139, 0.08));
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.gun-sisli {
+  background: linear-gradient(145deg, rgba(203, 213, 225, 0.22), rgba(148, 163, 184, 0.08));
+  border-color: rgba(203, 213, 225, 0.3);
+}
+
+.gun-yagmurlu {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.25), rgba(14, 116, 144, 0.08));
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.gun-karli {
+  background: linear-gradient(145deg, rgba(186, 230, 253, 0.24), rgba(125, 211, 252, 0.08));
+  border-color: rgba(186, 230, 253, 0.35);
+}
+
+.gun-firtinali {
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.25), rgba(109, 40, 217, 0.08));
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.gun-normal {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035));
+}
