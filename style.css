@@ -134,6 +134,10 @@ body.karanlik input, body.karanlik .gun { color: #e6eef5; background: #294457; }
 body.karanlik input::placeholder { color: #b8c9d6; }
 body.karanlik .kontroller select { color: #e6eef5; background: #294457; border-color: #597184; }
 body.karanlik .tahmin-alani, body.karanlik .gecmis-alani { border-color: #486581; }
+body.karanlik .detaylar p {
+  background: #294457;
+  border-color: #486581;
+}
 
 @media (max-width: 480px) {
   body { padding: 14px; }
