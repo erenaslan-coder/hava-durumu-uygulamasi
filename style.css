@@ -157,6 +157,13 @@ body.karanlik .detaylar p {
  .ana-bilgi {
   gap: 10px;
   padding: 14px 8px;
+   #sehir-adi {
+  font-size: 22px;
+}
+
+#durum {
+  font-size: 16px;
+}
 }
 
 #ikon {
