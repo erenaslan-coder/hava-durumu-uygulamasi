@@ -142,9 +142,28 @@ body.karanlik .tahmin-alani, body.karanlik .gecmis-alani { border-color: #486581
   form { gap: 6px; }
   form input, form button { font-size: 14px; }
   form button { padding: 10px; }
-  .ana-bilgi { font-size: 38px; }
-  #sicaklik { font-size: 36px; }
-  .detaylar { gap: 8px; font-size: 13px; }
+ .ana-bilgi {
+  gap: 10px;
+  padding: 14px 8px;
+}
+
+#ikon {
+  font-size: 54px;
+}
+
+#sicaklik {
+  font-size: 38px;
+}
+
+.detaylar {
+  gap: 8px;
+  font-size: 12px;
+}
+
+.detaylar p {
+  padding: 12px 6px;
+  font-size: 12px;
+}
   .tahmin { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gun { padding: 10px 3px; }
 }
