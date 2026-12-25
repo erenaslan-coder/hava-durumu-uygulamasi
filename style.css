@@ -88,7 +88,15 @@ form button:hover {
 input, button, select { font: inherit; }
 input, button { border: 0; border-radius: 10px; padding: 12px; }
 input { width: 100%; min-width: 0; color: var(--text); background: var(--surface); outline: none; transition: box-shadow 0.2s ease; }
-input::placeholder { color: #8296a8; }
+input::placeholder {
+  color: #cbd5e1;
+  opacity: 1;
+}
+#sehir {
+  color: #e6eef5;
+  -webkit-text-fill-color: #e6eef5;
+}
+
 button { cursor: pointer; color: white; background: var(--primary); transition: background 0.2s ease, transform 0.2s ease; }
 button:hover { background: var(--primary-hover); transform: translateY(-1px); }
 button:active { transform: translateY(0); }
