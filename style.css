@@ -635,6 +635,10 @@ body.karanlik #uyari-listesi p {
   grid-row: 2;
 }
 
+.sehir-onerisi:last-child {
+  border-bottom: none;
+}
+
 .sehir-onerisi {
   padding: 12px 14px;
   cursor: pointer;
