@@ -220,8 +220,11 @@ yuklemeyiGoster();
 
     ekranaYaz();
 gecmiseEkle(konum.name);
-mesaj.textContent = "";
+mesaj.textContent = dil === "tr"
+  ? "✓ Hava durumu başarıyla yüklendi."
+  : "✓ Weather loaded successfully.";
 
+mesaj.className = "mesaj basarili";
 const uyarilar = havaUyarisiGoster(konum.name, havaVerisi.hourly);
 
 uyariListesi.innerHTML = "";
@@ -242,6 +245,7 @@ havaUyarilari.classList.remove("gizli");
 
   } catch (hata) {
     mesaj.textContent = hata.message || t("genericError");
+    mesaj.className = "mesaj hata";
   } finally {
     yuklemeyiGizle();
   }
