@@ -202,6 +202,11 @@ body.karanlik input::placeholder { color: #b8c9d6; }
 body.karanlik .kontroller select { color: #e6eef5; background: #294457; border-color: #597184; }
 body.karanlik .tahmin-alani, body.karanlik .gecmis-alani { border-color: #486581; }
 body.karanlik .detaylar p {
+  body.karanlik .mesaj {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(248, 113, 113, 0.25);
+}
   background: #294457;
   border-color: #486581;
 }
