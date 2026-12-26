@@ -616,6 +616,33 @@ animation: yuklemeBelirgin 0.3s ease;
   @keyframes yuklemeBelirgin {
   from {
     opacity: 0;
+    .yukleme-ekrani::after {
+  content: "";
+  width: 120px;
+  height: 4px;
+  margin-top: 22px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #38bdf8,
+    #7dd3fc,
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: yuklemeIsigi 1.5s linear infinite;
+}
+
+@keyframes yuklemeIsigi {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+    
   }
 
   to {
