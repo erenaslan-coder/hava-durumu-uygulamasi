@@ -595,6 +595,8 @@ body.karanlik #uyari-listesi p {
   color: white;
   font-size: 18px;
   backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+animation: yuklemeBelirgin 0.3s ease;
 }
 
 .yukleme-ekrani.gizli {
@@ -610,6 +612,15 @@ body.karanlik #uyari-listesi p {
   0%, 100% {
     transform: translateY(0) rotate(0deg);
   }
+  @keyframes yuklemeBelirgin {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
 
   50% {
     transform: translateY(-15px) rotate(15deg);
