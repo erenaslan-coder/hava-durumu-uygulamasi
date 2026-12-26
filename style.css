@@ -606,6 +606,7 @@ animation: yuklemeBelirgin 0.3s ease;
 .yukleme-animasyonu {
   font-size: 65px;
   animation: havaDon 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.6));
 }
 
 @keyframes havaDon {
