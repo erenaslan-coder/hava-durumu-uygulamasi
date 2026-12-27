@@ -202,13 +202,32 @@ body.karanlik input::placeholder { color: #b8c9d6; }
 body.karanlik .kontroller select { color: #e6eef5; background: #294457; border-color: #597184; }
 body.karanlik .tahmin-alani, body.karanlik .gecmis-alani { border-color: #486581; }
 body.karanlik .detaylar p {
-  body.karanlik .mesaj {
+  background: #294457;
+  border-color: #486581;
+}
+
+body.karanlik .mesaj {
   color: #fca5a5;
   background: rgba(220, 38, 38, 0.12);
   border-color: rgba(248, 113, 113, 0.25);
 }
-  background: #294457;
-  border-color: #486581;
+
+.mesaj.basarili {
+  color: #166534;
+  background: rgba(34, 197, 94, 0.10);
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.mesaj.hata {
+  color: #b42318;
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.18);
+}
+
+body.karanlik .mesaj.basarili {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(74, 222, 128, 0.25);
 }
 
 @media (max-width: 480px) {
