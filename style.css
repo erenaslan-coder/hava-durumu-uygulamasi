@@ -900,3 +900,19 @@ animation: yuklemeBelirgin 0.3s ease;
     transition-duration: 0.01ms !important;
   }
 }
+.gunes-bilgileri {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.gunes-bilgileri p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
