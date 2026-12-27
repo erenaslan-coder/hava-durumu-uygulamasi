@@ -404,7 +404,11 @@ if (!havaVerisi.current || !havaVerisi.daily || !havaVerisi.hourly) {
     };
 
     ekranaYaz();
-    mesaj.textContent = "";
+    mesaj.textContent = dil === "tr"
+  ? "✓ Hava durumu başarıyla yüklendi."
+  : "✓ Weather loaded successfully.";
+
+mesaj.className = "mesaj basarili";
 
   } catch (hata) {
     mesaj.textContent = hata.message || t("weatherError");
