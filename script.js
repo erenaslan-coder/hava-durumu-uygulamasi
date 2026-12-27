@@ -256,6 +256,15 @@ function ekranaYaz() {
   if (!sonArama) return;
 
   const { konum, hava, gunluk, saatlik } = sonArama;
+  // Gün doğumu ve gün batımı saatleri
+const gunDogumu = gunluk.sunrise?.[0];
+const gunBatimi = gunluk.sunset?.[0];
+
+document.querySelector("#gun-dogumu").textContent =
+  gunDogumu ? gunDogumu.slice(11, 16) : "--:--";
+
+document.querySelector("#gun-batimi").textContent =
+  gunBatimi ? gunBatimi.slice(11, 16) : "--:--";
   const havaBilgisi = havaKodlari[hava.weather_code] || ["Bilinmiyor", "Unknown", "🌡️"];
   const aciklama = dil === "tr" ? havaBilgisi[0] : havaBilgisi[1];
   const emoji = havaBilgisi[2];
