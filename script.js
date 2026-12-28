@@ -278,6 +278,8 @@ const gunBatimi = gunluk.sunset?.[0];
 
 document.querySelector("#uv-indeksi").textContent =
   uvIndeksi !== undefined ? uvIndeksi : "--";
+  document.querySelector("#uv-risk").textContent =
+  uvIndeksi !== undefined ? uvRiskiniHesapla(uvIndeksi) : "--";
 
 document.querySelector("#gun-dogumu").textContent =
   gunDogumu ? gunDogumu.slice(11, 16) : "--:--";
