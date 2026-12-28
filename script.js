@@ -263,6 +263,10 @@ function ekranaYaz() {
   // Gün doğumu ve gün batımı saatleri
 const gunDogumu = gunluk.sunrise?.[0];
 const gunBatimi = gunluk.sunset?.[0];
+  const uvIndeksi = gunluk.uv_index_max?.[0];
+
+document.querySelector("#uv-indeksi").textContent =
+  uvIndeksi !== undefined ? uvIndeksi : "--";
 
 document.querySelector("#gun-dogumu").textContent =
   gunDogumu ? gunDogumu.slice(11, 16) : "--:--";
