@@ -277,6 +277,8 @@ document.querySelector("#gun-batimi").textContent =
     konum.country ? `${konum.name}, ${konum.country}` : konum.name;
 
   document.querySelector("#sicaklik").textContent = sicaklikYaz(hava.temperature_2m);
+  document.querySelector("#hissedilen-sicaklik").textContent =
+  sicaklikYaz(hava.apparent_temperature);
   document.querySelector("#ikon").textContent = emoji;
   document.querySelector("#durum").textContent = aciklama;
   document.querySelector("#nem").textContent = `%${hava.relative_humidity_2m}`;
