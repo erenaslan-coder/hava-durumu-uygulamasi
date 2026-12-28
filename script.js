@@ -259,6 +259,13 @@ havaUyarilari.classList.remove("gizli");
   }
 }
 
+function uvRiskiniHesapla(uv) {
+  if (uv <= 2) return t("uvLow");
+  if (uv <= 5) return t("uvModerate");
+  if (uv <= 7) return t("uvHigh");
+  if (uv <= 10) return t("uvVeryHigh");
+  return t("uvExtreme");
+}
 
 function ekranaYaz() {
   if (!sonArama) return;
