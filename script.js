@@ -288,8 +288,26 @@ const gunBatimi = gunluk.sunset?.[0];
 
 document.querySelector("#uv-indeksi").textContent =
   uvIndeksi !== undefined ? uvIndeksi : "--";
-  document.querySelector("#uv-risk").textContent =
+  const uvRiskAlani = document.querySelector("#uv-risk");
+
+uvRiskAlani.textContent =
   uvIndeksi !== undefined ? uvRiskiniHesapla(uvIndeksi) : "--";
+
+if (uvIndeksi !== undefined) {
+  if (uvIndeksi <= 2) {
+    uvRiskAlani.style.color = "green";
+  } else if (uvIndeksi <= 5) {
+    uvRiskAlani.style.color = "gold";
+  } else if (uvIndeksi <= 7) {
+    uvRiskAlani.style.color = "darkorange";
+  } else if (uvIndeksi <= 10) {
+    uvRiskAlani.style.color = "red";
+  } else {
+    uvRiskAlani.style.color = "purple";
+  }
+} else {
+  uvRiskAlani.style.color = "";
+}
 
 document.querySelector("#gun-dogumu").textContent =
   gunDogumu ? gunDogumu.slice(11, 16) : "--:--";
