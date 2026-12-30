@@ -200,6 +200,7 @@ form.addEventListener("submit", async (olay) => {
 });
 
 async function havaDurumunuGetir(sehir) {
+  console.log("havaDurumunuGetir çalıştı:", sehir);
   if (!sehir) return;
   
 yuklemeyiGoster();
