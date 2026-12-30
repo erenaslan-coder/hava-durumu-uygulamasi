@@ -236,7 +236,7 @@ yuklemeyiGoster();
   },
   hava: havaVerisi.current,
   gunluk: havaVerisi.daily,
-  saatlik: havaVerisi.hourly
+  saatlik: havaVerisi.hourly,
    havaKalitesi: havaKalitesiVerisi.current   
 };
 
