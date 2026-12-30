@@ -224,6 +224,7 @@ yuklemeyiGoster();
     const havaKalitesiVerisi = await veriGetir(
   `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${konum.latitude}&longitude=${konum.longitude}&current=us_aqi,pm2_5,pm10&timezone=auto`
 );
+    console.log("Hava kalitesi API yanıtı:", havaKalitesiVerisi);
 
     if (!havaVerisi.current || !havaVerisi.daily || !havaVerisi.hourly) {
       throw new Error(t("weatherError"));
