@@ -284,7 +284,7 @@ function uvRiskiniHesapla(uv) {
 function ekranaYaz() {
   if (!sonArama) return;
 
-  const { konum, hava, gunluk, saatlik } = sonArama;
+  const { konum, hava, gunluk, saatlik, havaKalitesi } = sonArama;
   // Gün doğumu ve gün batımı saatleri
 const gunDogumu = gunluk.sunrise?.[0];
 const gunBatimi = gunluk.sunset?.[0];
