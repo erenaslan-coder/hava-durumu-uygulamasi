@@ -312,6 +312,42 @@ if (uvIndeksi !== undefined) {
 } else {
   uvRiskAlani.style.color = "";
 }
+  document.querySelector("#aqi-degeri").textContent =
+  havaKalitesi?.us_aqi ?? "--";
+
+document.querySelector("#pm25-degeri").textContent =
+  havaKalitesi?.pm2_5 ?? "--";
+
+document.querySelector("#pm10-degeri").textContent =
+  havaKalitesi?.pm10 ?? "--";
+  const aqiRiskAlani = document.querySelector("#aqi-risk");
+const aqi = havaKalitesi?.us_aqi;
+
+if (aqi !== undefined && aqi !== null) {
+  if (aqi <= 50) {
+    aqiRiskAlani.textContent = dil === "tr" ? "İyi" : "Good";
+    aqiRiskAlani.style.color = "green";
+  } else if (aqi <= 100) {
+    aqiRiskAlani.textContent = dil === "tr" ? "Orta" : "Moderate";
+    aqiRiskAlani.style.color = "gold";
+  } else if (aqi <= 150) {
+    aqiRiskAlani.textContent =
+      dil === "tr" ? "Hassas Gruplar İçin Sağlıksız" : "Unhealthy for Sensitive Groups";
+    aqiRiskAlani.style.color = "darkorange";
+  } else if (aqi <= 200) {
+    aqiRiskAlani.textContent = dil === "tr" ? "Sağlıksız" : "Unhealthy";
+    aqiRiskAlani.style.color = "red";
+  } else if (aqi <= 300) {
+    aqiRiskAlani.textContent = dil === "tr" ? "Çok Sağlıksız" : "Very Unhealthy";
+    aqiRiskAlani.style.color = "purple";
+  } else {
+    aqiRiskAlani.textContent = dil === "tr" ? "Tehlikeli" : "Hazardous";
+    aqiRiskAlani.style.color = "maroon";
+  }
+} else {
+  aqiRiskAlani.textContent = "--";
+  aqiRiskAlani.style.color = "";
+}
 
 document.querySelector("#gun-dogumu").textContent =
   gunDogumu ? gunDogumu.slice(11, 16) : "--:--";
