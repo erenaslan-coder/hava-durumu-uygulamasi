@@ -493,17 +493,21 @@ async function konumuKullan(pozisyon) {
    const havaVerisi = await veriGetir(
   `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max&forecast_days=7&timezone=auto`
 );
+    const havaKalitesiVerisi = await veriGetir(
+  `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=us_aqi,pm2_5,pm10&timezone=auto`
+);
 
 if (!havaVerisi.current || !havaVerisi.daily || !havaVerisi.hourly) {
   throw new Error(t("weatherError"));
 }
     
     sonArama = {
-      konum: { name: t("currentLocation") },
-      hava: havaVerisi.current,
-      gunluk: havaVerisi.daily,
-      saatlik: havaVerisi.hourly
-    };
+  konum: { name: t("currentLocation") },
+  hava: havaVerisi.current,
+  gunluk: havaVerisi.daily,
+  saatlik: havaVerisi.hourly,
+  havaKalitesi: havaKalitesiVerisi.current
+};
 
     ekranaYaz();
     mesaj.textContent = dil === "tr"
