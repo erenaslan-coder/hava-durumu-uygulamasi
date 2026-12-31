@@ -593,6 +593,7 @@ function diliUygula() {
   dilSecici.value = dil;
   if (sonArama?.konum.name === metinler[dil === "tr" ? "en" : "tr"].currentLocation) sonArama.konum.name = t("currentLocation");
   ekranaYaz();
+  ayEvreleriniHesapla();
 }
 
 dilSecici.addEventListener("change", () => {
