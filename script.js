@@ -1328,7 +1328,9 @@ const yeniAyTarihi = new Date(
 const tarihSecenekleri = {
   day: "numeric",
   month: "long",
-  year: "numeric"
+  year: "numeric",
+  timeZone: sonArama?.konum?.timezone ||
+    Intl.DateTimeFormat().resolvedOptions().timeZone
 };
 
 document.querySelector("#sonraki-dolunay").textContent =
