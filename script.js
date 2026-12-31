@@ -525,14 +525,16 @@ if (!havaVerisi.current || !havaVerisi.daily || !havaVerisi.hourly) {
   throw new Error(t("weatherError"));
 }
     
-    sonArama = {
-  konum: { name: t("currentLocation") },
+   sonArama = {
+  konum: {
+    name: t("currentLocation"),
+    timezone: havaVerisi.timezone
+  },
   hava: havaVerisi.current,
   gunluk: havaVerisi.daily,
   saatlik: havaVerisi.hourly,
   havaKalitesi: havaKalitesiVerisi.current
 };
-
     ekranaYaz();
     mesaj.textContent = dil === "tr"
   ? "✓ Hava durumu başarıyla yüklendi."
