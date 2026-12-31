@@ -149,7 +149,12 @@ uvIndex: "UV İndeksi", uvRisk: "UV Risk Seviyesi",
 aqi: "Hava Kalitesi İndeksi (AQI)",
 pm25: "PM2.5",
 pm10: "PM10",
-aqiRisk: "Hava Kalitesi Durumu",      
+aqiRisk: "Hava Kalitesi Durumu",
+moonPhase: "Ay Evreleri",
+moonPhaseName: "Mevcut Ay Evresi",
+moonIllumination: "Aydınlanma Oranı",
+nextFullMoon: "Sonraki Dolunay",
+nextNewMoon: "Sonraki Yeni Ay",      
 uvLow: "Düşük",
 uvModerate: "Orta",
 uvHigh: "Yüksek",
@@ -172,7 +177,12 @@ uvIndex: "UV Index",uvRisk: "UV Risk Level",
 aqi: "Air Quality Index (AQI)",
 pm25: "PM2.5",
 pm10: "PM10",
-aqiRisk: "Air Quality Status",       
+aqiRisk: "Air Quality Status",
+moonPhase: "Moon Phases",
+moonPhaseName: "Current Moon Phase",
+moonIllumination: "Illumination",
+nextFullMoon: "Next Full Moon",
+nextNewMoon: "Next New Moon",       
 uvLow: "Low",
 uvModerate: "Moderate",
 uvHigh: "High",
@@ -1301,4 +1311,29 @@ function ayEvreleriniHesapla() {
   document.querySelector("#ay-gorseli").textContent = emoji;
   document.querySelector("#ay-aydinlanma").textContent =
     `%${aydinlanma.toFixed(1)}`;
+  // Sonraki dolunay ve yeni ay tarihleri
+const sonrakiDolunayGunu =
+  yas < 14.765 ? 14.765 - yas : ayDongusu - yas + 14.765;
+
+const sonrakiYeniAyGunu = ayDongusu - yas;
+
+const dolunayTarihi = new Date(
+  simdi.getTime() + sonrakiDolunayGunu * 86400000
+);
+
+const yeniAyTarihi = new Date(
+  simdi.getTime() + sonrakiYeniAyGunu * 86400000
+);
+
+const tarihSecenekleri = {
+  day: "numeric",
+  month: "long",
+  year: "numeric"
+};
+
+document.querySelector("#sonraki-dolunay").textContent =
+  dolunayTarihi.toLocaleDateString(dil === "tr" ? "tr-TR" : "en-US", tarihSecenekleri);
+
+document.querySelector("#sonraki-yeni-ay").textContent =
+  yeniAyTarihi.toLocaleDateString(dil === "tr" ? "tr-TR" : "en-US", tarihSecenekleri);
 }
