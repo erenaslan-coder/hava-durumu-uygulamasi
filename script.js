@@ -1247,3 +1247,57 @@ async function favoriUyarilariniKontrolEt() {
     uyariListesi.appendChild(p);
   }
 }
+function ayEvreleriniHesapla() {
+  const simdi = new Date();
+
+  // Referans yeni ay tarihi
+  const referansYeniAy = new Date("2000-01-06T18:14:00Z");
+
+  // Ortalama ay döngüsü (gün)
+  const ayDongusu = 29.530588853;
+
+  const gecenGun =
+    (simdi.getTime() - referansYeniAy.getTime()) /
+    (1000 * 60 * 60 * 24);
+
+  const yas = ((gecenGun % ayDongusu) + ayDongusu) % ayDongusu;
+
+  const oran = yas / ayDongusu;
+
+  const aydinlanma =
+    (1 - Math.cos(2 * Math.PI * oran)) / 2 * 100;
+
+  let evre = "";
+  let emoji = "";
+
+  if (yas < 1.85 || yas >= 27.68) {
+    evre = dil === "tr" ? "Yeni Ay" : "New Moon";
+    emoji = "🌑";
+  } else if (yas < 7.38) {
+    evre = dil === "tr" ? "Hilal" : "Waxing Crescent";
+    emoji = "🌒";
+  } else if (yas < 9.23) {
+    evre = dil === "tr" ? "İlk Dördün" : "First Quarter";
+    emoji = "🌓";
+  } else if (yas < 14.77) {
+    evre = dil === "tr" ? "Şişkin Ay" : "Waxing Gibbous";
+    emoji = "🌔";
+  } else if (yas < 16.61) {
+    evre = dil === "tr" ? "Dolunay" : "Full Moon";
+    emoji = "🌕";
+  } else if (yas < 22.15) {
+    evre = dil === "tr" ? "Küçülen Şişkin Ay" : "Waning Gibbous";
+    emoji = "🌖";
+  } else if (yas < 24.00) {
+    evre = dil === "tr" ? "Son Dördün" : "Last Quarter";
+    emoji = "🌗";
+  } else {
+    evre = dil === "tr" ? "Küçülen Hilal" : "Waning Crescent";
+    emoji = "🌘";
+  }
+
+  document.querySelector("#ay-evresi").textContent = evre;
+  document.querySelector("#ay-gorseli").textContent = emoji;
+  document.querySelector("#ay-aydinlanma").textContent =
+    `%${aydinlanma.toFixed(1)}`;
+}
