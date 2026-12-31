@@ -933,3 +933,38 @@ animation: yuklemeBelirgin 0.3s ease;
 .hava-kalitesi-bilgileri p {
   margin: 10px 0;
 }
+/* Ay Evreleri Bölümü */
+.ay-evreleri-bilgileri {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+}
+
+.ay-evreleri-bilgileri h3 {
+  margin-bottom: 15px;
+}
+
+.ay-gorseli {
+  font-size: 65px;
+  margin: 15px 0;
+  animation: ayParlama 3s ease-in-out infinite;
+}
+
+.ay-evreleri-bilgileri p {
+  margin: 10px 0;
+}
+
+@keyframes ayParlama {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+  }
+
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.7));
+  }
+}
